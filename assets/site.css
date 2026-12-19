@@ -1,0 +1,46 @@
+/* PATA-Studio: fælles topmenu og sidefod på alle sider.
+   Bruger sidens egne farve-variabler (--bg, --fg, --accent, --line, --muted, --soft, --paa-accent).
+   Designguide: KL (grøn #007346 som hovedfarve, Arial, skårne 135-graders hjørner).
+   Valg uden for guiden: menuhøjde 3rem, skrift 15px i menuen, understregning 3px på den aktive side. */
+:root{--ps-h:3rem}
+.ps-top{position:sticky;top:0;z-index:30;height:var(--ps-h);margin:0;padding:0;background:var(--bg);border-bottom:1px solid var(--line);font:15px/1.2 "KL Sans",Arial,"Liberation Sans",sans-serif;color:var(--fg)}
+.ps-ramme{display:flex;align-items:stretch;gap:1.25rem;height:100%;max-width:1760px;margin:0 auto;padding:0 16px}
+.ps-brand{display:flex;align-items:center;gap:.55rem;color:var(--accent);font-weight:700;font-size:1.05rem;text-decoration:none;white-space:nowrap}
+.ps-maerke{width:.95rem;height:.95rem;background:var(--accent);clip-path:polygon(0 0,100% 0,100% 100%,30% 100%,0 70%);flex:none}
+.ps-nav{display:flex;align-items:stretch;gap:.15rem;margin:0;padding:0;border:0;background:none;overflow-x:auto;scrollbar-width:none;font:inherit}
+.ps-nav::-webkit-scrollbar{display:none}
+.ps-nav a{display:flex;align-items:center;gap:.35rem;padding:0 .7rem;color:var(--fg);text-decoration:none;white-space:nowrap;border-top:3px solid transparent;border-bottom:3px solid transparent}
+.ps-nav a:hover{color:var(--accent)}
+.ps-nav a[aria-current="page"]{color:var(--accent);border-bottom-color:var(--accent)}
+.ps-laas{width:.8em;height:.8em;flex:none}
+.ps-hoejre{display:flex;align-items:center;gap:.5rem;margin-left:auto}
+.ps-knap-lille{display:inline-flex;align-items:center;gap:.4rem;border:1px solid var(--accent);background:var(--bg);color:var(--fg);border-radius:999px;padding:.35rem .8rem;font:inherit;font-size:.82rem;line-height:1.2;cursor:pointer;white-space:nowrap}
+.ps-ikon{width:1em;height:1em;flex:none}
+.ps-knap-lille:hover{background:var(--soft)}
+.ps-top a:focus-visible,.ps-top button:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+.ps-fod{max-width:44rem;margin:3rem auto 0;padding:1rem 16px 2rem;border-top:1px solid var(--line);color:var(--muted);font:14px/1.5 "KL Sans",Arial,"Liberation Sans",sans-serif}
+.ps-fod a{color:var(--muted)}
+
+/* Boksen "Vil du videre?" på forsiden (CTS-intro). Skåret hjørne 20px (guidens mellemste størrelse). */
+.ps-videre{margin:2.5rem 0 1rem;padding:1.2rem 1.4rem 1.4rem;background:var(--soft);clip-path:polygon(0 0,calc(100% - 20px) 0,100% 20px,100% 100%,0 100%)}
+.ps-videre h2{margin:0 0 .5rem;padding:0;border:0}
+.ps-videre .ps-tal{color:var(--muted);font-size:.9rem}
+.ps-knap{display:inline-block;background:var(--accent);color:var(--paa-accent);border:0;border-radius:6px;padding:.6rem 1.1rem;font:700 1rem/1.2 "KL Sans",Arial,"Liberation Sans",sans-serif;text-decoration:none;cursor:pointer}
+.ps-knap:hover{filter:brightness(1.1)}
+.ps-knap:focus-visible{outline:3px solid var(--fg);outline-offset:2px}
+
+@media (max-width:600px){
+  .ps-ramme{gap:.4rem;padding:0 10px}
+  .ps-brand{gap:.4rem}
+  .ps-nav a{padding:0 .4rem}
+  .ps-lang{display:none}
+  .ps-knap-lille{padding:.3rem .6rem}
+  .ps-maerke{display:none}  /* plads til alle 3 menupunkter og knappen (valg) */
+}
+@media (max-width:420px){
+  .ps-laas{display:none}
+  .ps-top{font-size:14px}
+  .ps-brand{font-size:1rem}
+  .ps-nav a{padding:0 .3rem}
+}
+@media print{.ps-top,.ps-videre{display:none!important}}

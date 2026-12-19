@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>En typisk uge som CTS-tekniker · PATA-Studio</title>
+<style>
+:root{
+  /* Farver fra designguiden (KL). Valg uden for guiden er markeret (valg). */
+  --bg:#ffffff; --fg:#000000; --muted:#5e5e59; --line:#dededa; --card:#ffffff; --soft:#efefeb; /* soft: lysere end grå 50 % for kontrast (valg) */
+  --accent:#007346; --accent-bg:#dededa; --accent-mork:#004f30;
+  --ok:#007346; --ok-bg:#80b9a2; --bad:#cf0000; --bad-bg:#efefeb; --warn:#695f55; --warn-bg:#dededa;
+  --hot:#c62828; --cold:#1f5fbf; --green:#007346; --violet:#6e9bff; --violet-bg:#b6cdff; /* tekniske figurer: varm = rød, kold = blå (fagets konvention) */
+  --code-bg:#efefeb; --paa-accent:#ffffff;
+  --skaer-s:6px; --skaer-m:20px; /* 135-graders hjørner, skærmformat (guiden s. 23-32, tolkning) */
+}
+/* Mørk visning er et valg, man slår til med knappen. Den følger ikke systemet, fordi guiden ikke tillader sort baggrund. */
+:root[data-theme="dark"]{
+  --bg:#2b2b28; --fg:#ecebe7; --muted:#c4c4bc; --line:#5e5e59; --card:#34342f; --soft:#3a3a35;
+  --accent:#80b9a2; --accent-bg:#3a3a35; --accent-mork:#80b9a2;
+  --ok:#80b9a2; --ok-bg:#1f4a38; --bad:#ff8a8a; --bad-bg:#3a3a35; --warn:#d8d8d2; --warn-bg:#4a423b;
+  --hot:#ff8a80; --cold:#8fb4ff; --green:#80b9a2; --violet:#9ab9ff; --violet-bg:#425c99;
+  --code-bg:#3a3a35; --paa-accent:#000000;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.6 "KL Sans",Arial,"Liberation Sans",sans-serif;overflow-wrap:break-word}
+main{max-width:44rem;margin:0 auto;padding:1.5rem 16px 4rem}
+main.bred{max-width:64rem}
+h1,h2,h3,h4,.ui,nav,button,figcaption,table,.meta{font-family:"KL Sans",Arial,"Liberation Sans",sans-serif}
+h1{color:var(--accent);font-size:1.75rem;line-height:1.25;margin:.3rem 0 .5rem;text-wrap:balance}
+h2{font-size:1.25rem;line-height:1.3;margin:2.4rem 0 .6rem;padding-top:1rem;border-top:1px solid var(--line);color:var(--accent)}
+h3{font-size:1.05rem;margin:1.6rem 0 .4rem}
+h4{font-size:.95rem;margin:1.2rem 0 .3rem}
+p,ul,ol{margin:.6rem 0}
+li{margin:.25rem 0}
+.meta{color:var(--muted);font-size:.85rem;margin:0}
+.lead{font-size:1.12rem}
+a{color:var(--accent);text-underline-offset:2px}
+strong{font-weight:700}
+hr{border:0;border-top:1px solid var(--line);margin:2rem 0}
+
+/* Topbjælke: forløb-navigation og temaknap */
+.top{display:flex;align-items:center;justify-content:space-between;gap:.5rem;font-size:.85rem;margin-bottom:1rem}
+.top a{text-decoration:none}
+.tema{border:1px solid var(--accent);background:var(--card);color:var(--fg);border-radius:999px;padding:.3rem .7rem;font-size:.8rem;cursor:pointer}
+nav.forlob{display:flex;justify-content:space-between;gap:1rem;margin:3rem 0 0;padding-top:1rem;border-top:1px solid var(--line);font-size:.9rem}
+nav.forlob a{text-decoration:none;max-width:48%}
+nav.forlob .naeste{text-align:right;margin-left:auto}
+
+/* Kode */
+code,.mono,kbd{font-family:ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace;font-size:.88em;font-variant-numeric:tabular-nums}
+:not(pre)>code{background:var(--code-bg);padding:.08em .3em;border-radius:4px}
+pre{background:var(--code-bg);clip-path:polygon(var(--skaer-s) 0,calc(100% - var(--skaer-s)) 0,100% var(--skaer-s),100% calc(100% - var(--skaer-s)),calc(100% - var(--skaer-s)) 100%,var(--skaer-s) 100%,0 calc(100% - var(--skaer-s)),0 var(--skaer-s));padding:.9rem 1rem;overflow-x:auto;line-height:1.45;font-size:.92rem;margin:1rem 0}
+pre code{font-size:.85rem}
+kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 .3em;background:var(--card)}
+.formel{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:1.1rem;text-align:center;padding:1rem;margin:1rem 0;background:var(--soft);clip-path:polygon(var(--skaer-s) 0,calc(100% - var(--skaer-s)) 0,100% var(--skaer-s),100% calc(100% - var(--skaer-s)),calc(100% - var(--skaer-s)) 100%,var(--skaer-s) 100%,0 calc(100% - var(--skaer-s)),0 var(--skaer-s))}
+
+/* Bokse */
+.maal{background:var(--soft);border-left:4px solid var(--accent);clip-path:polygon(0 0,calc(100% - var(--skaer-m)) 0,100% var(--skaer-m),100% 100%,0 100%);padding:.8rem 1.6rem .8rem 1.1rem;margin:1.2rem 0}
+.maal h3,.maal h4{margin-top:.2rem}
+.boks{border-left:4px solid var(--accent);padding:.5rem 1rem;margin:1.2rem 0;background:var(--accent-bg);clip-path:polygon(var(--skaer-s) 0,calc(100% - var(--skaer-s)) 0,100% var(--skaer-s),100% calc(100% - var(--skaer-s)),calc(100% - var(--skaer-s)) 100%,var(--skaer-s) 100%,0 calc(100% - var(--skaer-s)),0 var(--skaer-s))}
+.boks>:first-child{margin-top:.2rem}.boks>:last-child{margin-bottom:.2rem}
+.boks.praksis,.boks.pata{border-left-color:var(--green);background:var(--ok-bg)}
+.boks.advarsel{border-left-color:var(--bad);border-left-width:8px;background:var(--bad-bg)}
+.boks.tip{border-left-color:var(--violet);background:var(--violet-bg)}
+.boks.vurdering{border-left-color:var(--muted);background:var(--soft)}
+.boks.fundament{border-left-color:var(--violet);background:var(--violet-bg)}
+.boks.begynderfejl{border-left-color:var(--violet);background:var(--violet-bg)}
+.boks .titel{font-family:"KL Sans",Arial,"Liberation Sans",sans-serif;font-weight:700;font-size:.85rem;text-transform:uppercase;letter-spacing:.04em;display:block}
+
+/* Figurer */
+figure{margin:1.6rem 0;text-align:center;overflow-x:auto;-webkit-overflow-scrolling:touch}
+figure svg{width:100%;height:auto;max-width:40rem}
+figcaption{color:var(--muted);font-size:.85rem;margin-top:.4rem}
+svg text{font-family:"KL Sans",Arial,"Liberation Sans",sans-serif}
+
+/* Tabeller */
+.tabel{overflow-x:auto;margin:1rem 0}
+table{border-collapse:collapse;width:100%;font-size:.9rem;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:.45rem .55rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700;background:var(--accent);color:var(--paa-accent)}
+
+/* Quiz (assets/quiz.js) */
+.quiz{margin:1.2rem 0 1.6rem;padding:1rem;background:var(--soft);clip-path:polygon(var(--skaer-s) 0,calc(100% - var(--skaer-s)) 0,100% var(--skaer-s),100% calc(100% - var(--skaer-s)),calc(100% - var(--skaer-s)) 100%,var(--skaer-s) 100%,0 calc(100% - var(--skaer-s)),0 var(--skaer-s))}
+.quiz .spm{font-weight:600;margin:0 0 .7rem;font-family:"KL Sans",Arial,"Liberation Sans",sans-serif;font-size:1rem}
+.quiz button{display:block;width:100%;text-align:left;margin:.35rem 0;padding:.7rem .85rem;border:1px solid var(--muted);border-radius:8px;background:var(--bg);color:var(--fg);font-size:.95rem;cursor:pointer;min-height:44px}
+.quiz button:hover:not([disabled]){border-color:var(--accent)}
+.quiz button[disabled]{cursor:default}
+.quiz button.rigtig{border:2px solid var(--accent);background:var(--ok-bg)}
+.quiz button.forkert{border:2px dashed var(--violet);background:var(--violet-bg)}  /* forkert svar er ikke fare: lilla/blå stiplet ramme, rød er kun til .boks.advarsel */
+.quiz .svar{display:none;margin-top:.7rem;font-size:.95rem}
+.quiz.besvaret .svar{display:block}
+.score{font-family:"KL Sans",Arial,"Liberation Sans",sans-serif;font-weight:700;padding:.6rem .9rem;background:var(--soft);color:var(--accent);clip-path:polygon(var(--skaer-s) 0,calc(100% - var(--skaer-s)) 0,100% var(--skaer-s),100% calc(100% - var(--skaer-s)),calc(100% - var(--skaer-s)) 100%,var(--skaer-s) 100%,0 calc(100% - var(--skaer-s)),0 var(--skaer-s))}
+
+/* Øvelser med skjult svar */
+details.ovelse{background:var(--soft);clip-path:polygon(var(--skaer-s) 0,calc(100% - var(--skaer-s)) 0,100% var(--skaer-s),100% calc(100% - var(--skaer-s)),calc(100% - var(--skaer-s)) 100%,var(--skaer-s) 100%,0 calc(100% - var(--skaer-s)),0 var(--skaer-s));padding:.2rem 1rem;margin:1rem 0}
+details.ovelse>summary{cursor:pointer;font-family:"KL Sans",Arial,"Liberation Sans",sans-serif;font-weight:600;padding:.6rem 0;min-height:44px}
+details.ovelse[open]>summary{border-bottom:1px solid var(--line);margin-bottom:.6rem}
+.opgave{border-left:4px solid var(--accent);background:var(--card);clip-path:polygon(var(--skaer-s) 0,calc(100% - var(--skaer-s)) 0,100% var(--skaer-s),100% calc(100% - var(--skaer-s)),calc(100% - var(--skaer-s)) 100%,var(--skaer-s) 100%,0 calc(100% - var(--skaer-s)),0 var(--skaer-s));box-shadow:none;padding:.6rem 1rem;margin:1.2rem 0;outline:0}
+.opgave>h3:first-child,.opgave>h4:first-child{margin-top:.3rem}
+
+/* Kilder og opfølgning */
+.kilder{font-size:.85rem;color:var(--muted);font-family:"KL Sans",Arial,"Liberation Sans",sans-serif}
+.kilder li{margin:.3rem 0}
+.kilder a{color:var(--muted)}
+.kilde{color:var(--muted);font-size:.8rem;font-family:"KL Sans",Arial,"Liberation Sans",sans-serif}
+sup.k{font-size:.7em;font-family:"KL Sans",Arial,"Liberation Sans",sans-serif}
+.primaer{border-left:4px solid var(--accent);clip-path:polygon(var(--skaer-s) 0,calc(100% - var(--skaer-s)) 0,100% var(--skaer-s),100% calc(100% - var(--skaer-s)),calc(100% - var(--skaer-s)) 100%,var(--skaer-s) 100%,0 calc(100% - var(--skaer-s)),0 var(--skaer-s));padding:.6rem 1rem;background:var(--soft);font-family:"KL Sans",Arial,"Liberation Sans",sans-serif;font-size:.92rem}
+.spoerg{margin-top:2rem;padding:.7rem 1rem;clip-path:polygon(var(--skaer-s) 0,calc(100% - var(--skaer-s)) 0,100% var(--skaer-s),100% calc(100% - var(--skaer-s)),calc(100% - var(--skaer-s)) 100%,var(--skaer-s) 100%,0 calc(100% - var(--skaer-s)),0 var(--skaer-s));background:var(--soft);font-family:"KL Sans",Arial,"Liberation Sans",sans-serif;font-size:.9rem}
+
+/* Læringsplan og oversigt */
+ol.plan{list-style:none;padding:0;counter-reset:l}
+ol.plan>li{counter-increment:l;position:relative;padding:.8rem 1rem .8rem 3.2rem;clip-path:polygon(var(--skaer-s) 0,calc(100% - var(--skaer-s)) 0,100% var(--skaer-s),100% calc(100% - var(--skaer-s)),calc(100% - var(--skaer-s)) 100%,var(--skaer-s) 100%,0 calc(100% - var(--skaer-s)),0 var(--skaer-s));background:var(--soft);margin:.6rem 0}
+ol.plan>li::before{content:counter(l);position:absolute;left:1rem;top:.8rem;width:1.6rem;height:1.6rem;border-radius:50%;background:var(--accent);color:var(--paa-accent);font:700 .85rem/1.6rem "KL Sans",Arial,"Liberation Sans",sans-serif;text-align:center}
+ol.plan>li.intro{counter-increment:none}
+ol.plan>li.intro::before{content:"0"}
+ol.plan>li a{font-family:"KL Sans",Arial,"Liberation Sans",sans-serif;font-weight:600}
+ol.plan>li p{margin:.2rem 0 0;font-size:.92rem;color:var(--muted)}
+.kort-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:.9rem;margin:1.2rem 0}
+.kort{display:block;background:var(--soft);border-left:4px solid var(--accent);clip-path:polygon(0 0,calc(100% - var(--skaer-m)) 0,100% var(--skaer-m),100% 100%,0 100%);padding:1rem 1.6rem 1rem 1.1rem;text-decoration:none;color:var(--fg);transition:background .15s}
+.kort:hover,.kort:focus-visible{background:var(--accent-bg)}
+.kort h3{margin:.1rem 0 .3rem;color:var(--accent)}
+.kort p{margin:.2rem 0;font-size:.9rem;color:var(--muted);font-family:"KL Sans",Arial,"Liberation Sans",sans-serif}
+.tag{display:inline-block;font:600 .72rem "KL Sans",Arial,"Liberation Sans",sans-serif;padding:.1rem .5rem;border-radius:999px;background:var(--soft);color:var(--muted);margin-right:.3rem}
+.tag.fundament{background:var(--accent);color:var(--paa-accent)}
+.tag.tekniker{background:var(--card);color:var(--accent);box-shadow:inset 0 0 0 2px var(--accent)}
+.tag.specialist{background:var(--violet-bg);color:var(--fg)}
+
+/* Opslagsark: tæt, to spalter på bred skærm, printvenligt */
+.ark{columns:2 22rem;column-gap:1.6rem}
+.ark section{break-inside:avoid;background:var(--soft);clip-path:polygon(var(--skaer-s) 0,calc(100% - var(--skaer-s)) 0,100% var(--skaer-s),100% calc(100% - var(--skaer-s)),calc(100% - var(--skaer-s)) 100%,var(--skaer-s) 100%,0 calc(100% - var(--skaer-s)),0 var(--skaer-s));padding:.5rem .9rem .7rem;margin:0 0 1rem}
+.ark h2{border:0;margin:.3rem 0 .4rem;padding:0;font-size:1.02rem;color:var(--accent)}
+.ark p,.ark li,.ark td,.ark th{font-size:.88rem}
+.ark ul{padding-left:1.1rem}
+dl.ordliste dt{font-family:"KL Sans",Arial,"Liberation Sans",sans-serif;font-weight:700;margin-top:.8rem}
+dl.ordliste dd{margin:.1rem 0 0 0}
+
+/* Links i bokse: sort for 4,5:1 kontrast på farvede flader (valg) */
+.boks a,.maal a,.quiz a{color:var(--fg)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+footer{margin-top:3rem;color:var(--muted);font-size:.85rem;font-family:"KL Sans",Arial,"Liberation Sans",sans-serif}
+
+@media (max-width:540px){
+  body{font-size:17px}
+  h1{font-size:1.45rem}
+  pre{font-size:.85rem;padding:.7rem}
+  /* Brede figurer skrumper ikke under 30rem på telefonen, så teksten kan læses. Figuren kan rulles vandret. */
+  figure svg{min-width:40rem}
+}
+@media print{
+  .tema,nav.forlob{display:none}
+  .quiz button{border:1px solid #000;margin:.2rem 0}
+  body{background:#fff;color:#000;font-size:10.5pt}
+  main,main.bred{max-width:none;padding:0}
+  .quiz .svar,details.ovelse>*{display:block}
+  a{color:#000}
+}
+/* Læs videre er foldet sammen i hver lektion (fast regel 2026-11-21) */
+details.laesvidere{margin:2rem 0 1rem}
+details.laesvidere>summary{cursor:pointer;min-height:44px}
+details.laesvidere>summary>h2{display:inline;margin:0;padding:0;border:0}
+details.laesvidere[open]>summary{margin-bottom:.6rem}
+/* Niveauerne på pakkens forsider er foldet sammen (fast regel 2026-11-21, se fold_niveauer.py) */
+details.niveau{margin:1.5rem 0;border-top:1px solid var(--line)}
+details.niveau>summary{cursor:pointer;min-height:44px;padding:.6rem 0}
+details.niveau>summary>h2{display:inline;margin:0;padding:0;border:0}
+details.niveau>summary>.niveau-tekst{display:block;margin:.3rem 0 0 1.4rem;color:var(--muted)}
+details.niveau>summary::marker{color:var(--accent)}
+details.niveau>summary>h2>.niveau-antal{font-size:1rem;font-weight:600;color:var(--accent);margin-left:.4rem}
+details.niveau[open]>summary{margin-bottom:.6rem}
+
+</style>
+<style>
+.tjek{list-style:none;padding:0}
+.tjek li{background:var(--soft);padding:.7rem 1rem;margin:.6rem 0;clip-path:polygon(6px 0,calc(100% - 6px) 0,100% 6px,100% calc(100% - 6px),calc(100% - 6px) 100%,6px 100%,0 calc(100% - 6px),0 6px)}
+.tjek label{display:flex;gap:.7rem;align-items:flex-start;cursor:pointer;font-weight:600;min-height:44px;align-items:center}
+.tjek input{width:1.4rem;height:1.4rem;flex:none;accent-color:var(--accent)}
+.tjek .hvorfor{margin:.3rem 0 0 2.1rem;font-size:.9rem;color:var(--muted)}
+#tjekresultat{margin-top:1rem}
+.tjekknap{border:1px solid var(--accent);background:var(--accent);color:var(--paa-accent);border-radius:999px;padding:.6rem 1.2rem;font:600 1rem "KL Sans",Arial,sans-serif;cursor:pointer;min-height:44px}
+.tabel td:first-child{font-weight:600}
+footer.afsender{border-top:1px solid var(--line);padding-top:.8rem}
+footer.afsender strong{color:var(--accent)}
+.afsendernavn{font:700 1rem "KL Sans",Arial,sans-serif;color:var(--accent);margin:0}
+</style>
+<style>
+svg[data-fig="0"] .d-t{font:17.5px "KL Sans",Arial,sans-serif;fill:var(--fg)}
+svg[data-fig="0"] .d-m{font:17.5px "KL Sans",Arial,sans-serif;fill:var(--muted)}
+svg[data-fig="0"] .d-b{font:bold 17.5px "KL Sans",Arial,sans-serif;fill:var(--fg)}
+svg[data-fig="0"] .d-i{font:bold 17.5px "KL Sans",Arial,sans-serif;fill:var(--accent)}
+svg[data-fig="0"] .d-a{font:bold 17.5px "KL Sans",Arial,sans-serif;fill:var(--accent)}
+svg[data-fig="0"] .d-k{fill:var(--card);stroke:var(--fg);stroke-width:2}
+svg[data-fig="0"] .d-n{fill:none;stroke:var(--fg);stroke-width:1.5}
+svg[data-fig="0"] .d-du{fill:none;stroke:var(--muted);stroke-width:2}
+svg[data-fig="0"] .d-h{fill:none;stroke:var(--hot);stroke-width:4}
+svg[data-fig="0"] .d-c{fill:none;stroke:var(--cold);stroke-width:4}
+svg[data-fig="0"] .d-h2{fill:none;stroke:var(--hot);stroke-width:2.5}
+svg[data-fig="0"] .d-c2{fill:none;stroke:var(--cold);stroke-width:2.5}
+svg[data-fig="0"] .d-ld{fill:none;stroke:var(--accent);stroke-width:1}
+svg[data-fig="0"] .d-sg{fill:none;stroke:var(--accent);stroke-width:1.5;stroke-dasharray:5 4}
+svg[data-fig="0"] .d-ib{fill:var(--card);stroke:var(--accent);stroke-width:1.5}
+svg[data-fig="0"] .d-g{fill:none;stroke:var(--line);stroke-width:1}
+svg[data-fig="0"] .d-s{font:17.5px "KL Sans",Arial,sans-serif;fill:var(--muted)}
+svg[data-fig="0"] .d-w{font:bold 17.5px "KL Sans",Arial,sans-serif;fill:var(--paa-accent)}
+svg[data-fig="0"] .d-p{fill:var(--soft);stroke:var(--line);stroke-width:1.5}
+</style>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header class="ps-top"><div class="ps-ramme"><a class="ps-brand" href="../index.html"><span class="ps-maerke" aria-hidden="true"></span>PATA-Studio</a><nav class="ps-nav" aria-label="Hjemmesiden"><a href="../index.html" aria-current="page">CTS-intro</a><a href="../laering/index.html"><svg class="ps-laas" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M4 7V5a4 4 0 0 1 8 0v2h1v8H3V7zm2 0h4V5a2 2 0 0 0-4 0z"/></svg><span>Læring<span class="ps-lang"> i Niagara og CTS</span></span></a><a href="../om.html">Om</a></nav><div class="ps-hoejre"></div></div></header>
+<main>
+<div class="top"><a href="../index.html">← Forside</a><button class="tema" type="button">Lyst/mørkt</button></div>
+<p class="meta">CTS-intro · Side 2 af 7 · ca. 20 minutter</p>
+<h1>En typisk uge som CTS-tekniker</h1>
+<p class="lead">Ingen uge er ens. Siden viser de opgaver, som en CTS-tekniker skifter mellem, så du kan mærke, om det lyder som noget for dig.</p>
+<div class="maal">
+<h4>Når du er færdig, kan du</h4>
+<ul>
+<li>Nævne de seks faser i en CTS-sag.</li>
+<li>Beskrive, hvad en tekniker laver i hver fase.</li>
+<li>Forklare, hvem teknikeren taler med undervejs.</li>
+</ul>
+</div>
+
+<h2>1. En sag har seks faser</h2>
+<p>En CTS-tekniker arbejder på sager. En sag kan være et nyt ventilationsanlæg i et kontorhus eller en udvidelse af et eksisterende system. Hver sag går gennem de samme faser. En tekniker har ofte flere sager i gang samtidig, og de står i hver sin fase.</p>
+<figure>
+<svg data-fig="0" viewBox="0 0 740 382" role="img" aria-label="Seks faser i en CTS-sag: projektering, tavle, montage, programmering, idriftsættelse og aflevering.">
+<style>
+svg[data-fig="0"] .d-t{font:17.5px "KL Sans",Arial,sans-serif;fill:var(--fg)}
+svg[data-fig="0"] .d-m{font:17.5px "KL Sans",Arial,sans-serif;fill:var(--muted)}
+svg[data-fig="0"] .d-b{font:bold 17.5px "KL Sans",Arial,sans-serif;fill:var(--fg)}
+svg[data-fig="0"] .d-i{font:bold 17.5px "KL Sans",Arial,sans-serif;fill:var(--accent)}
+svg[data-fig="0"] .d-a{font:bold 17.5px "KL Sans",Arial,sans-serif;fill:var(--accent)}
+svg[data-fig="0"] .d-k{fill:var(--card);stroke:var(--fg);stroke-width:2}
+svg[data-fig="0"] .d-n{fill:none;stroke:var(--fg);stroke-width:1.5}
+svg[data-fig="0"] .d-du{fill:none;stroke:var(--muted);stroke-width:2}
+svg[data-fig="0"] .d-h{fill:none;stroke:var(--hot);stroke-width:4}
+svg[data-fig="0"] .d-c{fill:none;stroke:var(--cold);stroke-width:4}
+svg[data-fig="0"] .d-h2{fill:none;stroke:var(--hot);stroke-width:2.5}
+svg[data-fig="0"] .d-c2{fill:none;stroke:var(--cold);stroke-width:2.5}
+svg[data-fig="0"] .d-ld{fill:none;stroke:var(--accent);stroke-width:1}
+svg[data-fig="0"] .d-sg{fill:none;stroke:var(--accent);stroke-width:1.5;stroke-dasharray:5 4}
+svg[data-fig="0"] .d-ib{fill:var(--card);stroke:var(--accent);stroke-width:1.5}
+svg[data-fig="0"] .d-g{fill:none;stroke:var(--line);stroke-width:1}
+svg[data-fig="0"] .d-s{font:17.5px "KL Sans",Arial,sans-serif;fill:var(--muted)}
+svg[data-fig="0"] .d-w{font:bold 17.5px "KL Sans",Arial,sans-serif;fill:var(--paa-accent)}
+svg[data-fig="0"] .d-p{fill:var(--soft);stroke:var(--line);stroke-width:1.5}
+</style>
+<circle cx="40" cy="30" r="15" fill="var(--accent)"/><text x="40" y="36" text-anchor="middle" style="font:bold 17.5px Arial,sans-serif;fill:var(--paa-accent)">1</text>
+<text class="d-b" x="70" y="36" text-anchor="start">Projektering</text>
+<rect x="250" y="8" width="476" height="44" rx="6" fill="var(--card)" stroke="var(--line)" stroke-width="1.5"/>
+<text class="d-m" x="266" y="36" text-anchor="start">funktion, I/O-liste, tegninger</text>
+<line x1="40" y1="47" x2="40" y2="63" stroke="var(--muted)" stroke-width="2"/><polygon points="40.0,77.0 34.8,63.0 45.2,63.0" fill="var(--muted)"/>
+<circle cx="40" cy="94" r="15" fill="var(--accent)"/><text x="40" y="100" text-anchor="middle" style="font:bold 17.5px Arial,sans-serif;fill:var(--paa-accent)">2</text>
+<text class="d-b" x="70" y="100" text-anchor="start">Tavle</text>
+<rect x="250" y="72" width="476" height="44" rx="6" fill="var(--card)" stroke="var(--line)" stroke-width="1.5"/>
+<text class="d-m" x="266" y="100" text-anchor="start">bygges og testes på værksted</text>
+<line x1="40" y1="111" x2="40" y2="127" stroke="var(--muted)" stroke-width="2"/><polygon points="40.0,141.0 34.8,127.0 45.2,127.0" fill="var(--muted)"/>
+<circle cx="40" cy="158" r="15" fill="var(--accent)"/><text x="40" y="164" text-anchor="middle" style="font:bold 17.5px Arial,sans-serif;fill:var(--paa-accent)">3</text>
+<text class="d-b" x="70" y="164" text-anchor="start">Montage</text>
+<rect x="250" y="136" width="476" height="44" rx="6" fill="var(--card)" stroke="var(--line)" stroke-width="1.5"/>
+<text class="d-m" x="266" y="164" text-anchor="start">følere, kabler, tavle på plads</text>
+<line x1="40" y1="175" x2="40" y2="191" stroke="var(--muted)" stroke-width="2"/><polygon points="40.0,205.0 34.8,191.0 45.2,191.0" fill="var(--muted)"/>
+<circle cx="40" cy="222" r="15" fill="var(--accent)"/><text x="40" y="228" text-anchor="middle" style="font:bold 17.5px Arial,sans-serif;fill:var(--paa-accent)">4</text>
+<text class="d-b" x="70" y="228" text-anchor="start">Programmering</text>
+<rect x="250" y="200" width="476" height="44" rx="6" fill="var(--card)" stroke="var(--line)" stroke-width="1.5"/>
+<text class="d-m" x="266" y="228" text-anchor="start">logik, billeder, alarmer</text>
+<line x1="40" y1="239" x2="40" y2="255" stroke="var(--muted)" stroke-width="2"/><polygon points="40.0,269.0 34.8,255.0 45.2,255.0" fill="var(--muted)"/>
+<circle cx="40" cy="286" r="15" fill="var(--accent)"/><text x="40" y="292" text-anchor="middle" style="font:bold 17.5px Arial,sans-serif;fill:var(--paa-accent)">5</text>
+<text class="d-b" x="70" y="292" text-anchor="start">Idriftsættelse</text>
+<rect x="250" y="264" width="476" height="44" rx="6" fill="var(--card)" stroke="var(--line)" stroke-width="1.5"/>
+<text class="d-m" x="266" y="292" text-anchor="start">punkttest og funktionsprøve</text>
+<line x1="40" y1="303" x2="40" y2="319" stroke="var(--muted)" stroke-width="2"/><polygon points="40.0,333.0 34.8,319.0 45.2,319.0" fill="var(--muted)"/>
+<circle cx="40" cy="350" r="15" fill="var(--accent)"/><text x="40" y="356" text-anchor="middle" style="font:bold 17.5px Arial,sans-serif;fill:var(--paa-accent)">6</text>
+<text class="d-b" x="70" y="356" text-anchor="start">Aflevering</text>
+<rect x="250" y="328" width="476" height="44" rx="6" fill="var(--card)" stroke="var(--line)" stroke-width="1.5"/>
+<text class="d-m" x="266" y="356" text-anchor="start">dokumentation, drift og service</text>
+
+</svg>
+<figcaption>Figur 1. Seks faser. Flere af dem overlapper i praksis, men rækkefølgen er den samme.</figcaption>
+</figure>
+
+<h2>2. Et eksempel på en uge</h2>
+<p>Her er en tænkt uge. Den viser spredningen. I virkeligheden bytter dagene plads, og et akut kald kan vælte planen.</p>
+<div class="tabel"><table>
+<tr><th>Dag</th><th>Opgave</th><th>Hvor</th></tr>
+<tr><td>Mandag</td><td>Læse funktionsbeskrivelsen for et nyt anlæg og lave listen over punkter</td><td>Kontor</td></tr>
+<tr><td>Tirsdag</td><td>Programmere logikken og tegne skærmbillederne til anlægget</td><td>Kontor</td></tr>
+<tr><td>Onsdag</td><td>Prøve hvert punkt fra føleren til skærmen på det nye anlæg</td><td>Teknikrum hos kunden</td></tr>
+<tr><td>Torsdag</td><td>Finde en fejl, som en kunde har meldt: et lokale er for koldt</td><td>Hos kunden og over fjernadgang</td></tr>
+<tr><td>Fredag</td><td>Skrive dokumentation og tage et møde med rådgiveren</td><td>Kontor og telefon</td></tr>
+</table></div>
+
+<h2>3. Faserne, en ad gangen</h2>
+<h3>1. Projektering</h3>
+<p>Her bliver det aftalt, hvad anlægget skal gøre, og hvilke punkter der skal til. Teknikeren læser tegninger og en <strong>funktionsbeskrivelse</strong>, som er en tekst om, hvordan anlægget skal opføre sig. Teknikeren laver en <strong>I/O-liste</strong>. Den har en linje for hver måling og hver kommando. Hver linje kaldes et <strong>punkt</strong>.</p>
+<h3>2. Tavle</h3>
+<p>En <strong>tavle</strong> er et skab med controlleren, sikringer og klemmer, hvor ledningerne spændes fast med skrue eller fjeder. Den bygges ofte på et værksted. Teknikeren eller en tavlebygger monterer controlleren, kobler ledningerne og prøver, at tavlen virker, før den kører ud.</p>
+<h3>3. Montage</h3>
+<p>Montører sætter følere, ventiler og motorer på anlægget og trækker kabler til tavlen. Hvem der gør hvad, afhænger af aftalen. Teknikeren tjekker, at det sidder rigtigt, og tilslutter det, der hører til CTS.</p>
+<h3>4. Programmering</h3>
+<p>Teknikeren bygger logikken i controlleren: Hvornår starter anlægget? Hvad gør ventilen, når det bliver koldt? Teknikeren laver også skærmbillederne, som driften bruger. Du skal ikke kunne et programmeringssprog fra start. Du lærer et værktøj, der arbejder med blokke og forbindelser.</p>
+<h3>5. Idriftsættelse</h3>
+<p>Her prøver teknikeren, at alt virker. Ved <strong>punkttesten</strong> prøves hvert punkt: Viser føleren det rigtige? Flytter ventilen sig, når udgangen ændres? Ved <strong>funktionsprøven</strong> prøves anlægget som helhed: Starter det i den rigtige rækkefølge? Stopper det ved frost? Resultatet skrives ned.</p>
+<h3>6. Aflevering</h3>
+<p>Teknikeren afleverer dokumentationen, viser driftsfolkene, hvordan skærmbillederne bruges, og kunden overtager anlægget. Dokumenterne skal vise anlægget, som det er bygget.</p>
+
+<h2>4. Efter afleveringen og mellem fagene</h2>
+<h3>Service og fejlfinding</h3>
+<p>Efter afleveringen ringer kunden, når noget er galt. Teknikeren leder efter fejlen. Det er ofte det mest varierede arbejde, fordi hver fejl er forskellig.</p>
+<h3>Kunder og andre fag</h3>
+<p>CTS er et fag, der griber ind i mange andre. Teknikeren taler med driftsfolk, rådgivere, VVS- og ventilationsmontører og elektrikere. De fleste misforståelser sker i skellet mellem fagene. Hvem leverer føleren? Hvem monterer den? Hvem tilslutter kablet? Det skal være aftalt, før arbejdet starter.</p>
+
+<p>Hvor meget tid der går til hver opgave, afhænger af firmaet. Nogle teknikere programmerer mest. Andre arbejder mest ude på anlæg. Mange gør lidt af det hele.</p>
+
+<h3>Eksempel: et lokale er for koldt</h3>
+<p>En kunde melder, at et mødelokale er for koldt. Teknikeren åbner skærmbilledet og følger signalet:</p>
+<ol>
+<li>Er temperaturen i lokalet forkert, eller er værdien på skærmen forkert?</li>
+<li>Åbner ventilen til varmen, som den skal?</li>
+<li>Kommer der varmt vand frem til ventilen?</li>
+<li>Er der en alarm, der forklarer det?</li>
+</ol>
+<p>Hvert spørgsmål halverer området, hvor fejlen kan sidde. Metoden er den samme, uanset hvilket anlæg det er.</p>
+
+<h2>5. Hvor foregår arbejdet?</h2>
+<ul>
+<li>På kontoret: projektering, programmering og dokumentation.</li>
+<li>På værkstedet: tavler bygges og prøves, før de kører ud.</li>
+<li>Hos kunden: teknikrum, tagetager og kældre, hvor anlæggene står.</li>
+<li>Over fjernadgang (adgang til anlægget over internettet): nogle fejl kan findes fra kontoret, hvis kunden har givet adgang.</li>
+</ul>
+<p>Teknikrum kan være varme, kolde, støjende og trange. Du arbejder ofte alene på et anlæg.</p>
+
+<h2>Quiz</h2>
+<div class="quiz" data-rigtig="1">
+<p class="spm">1. Hvad er en I/O-liste?</p>
+<button>En liste over alle målinger og kommandoer</button>
+<button>En liste over de personer, der deltager</button>
+<button>En liste over tavlens dele og mål</button>
+<div class="svar">I/O-listen har en linje for hvert punkt: hver måling og hver kommando.</div>
+</div>
+<div class="quiz" data-rigtig="3">
+<p class="spm">2. Hvad prøver en punkttest?</p>
+<button>Hvordan anlægget virker som helhed</button>
+<button>Hvordan netværket klarer stor belastning</button>
+<button>Hvordan hvert enkelt punkt virker</button>
+<div class="svar">Punkttesten går gennem punkterne et for et.</div>
+</div>
+<div class="quiz" data-rigtig="2">
+<p class="spm">3. Hvorfor aftales grænsefladen mellem fagene tidligt?</p>
+<button>Så rådgiveren kan spare tid i projektet</button>
+<button>Så alle ved, hvem der leverer hvad</button>
+<button>Så tavlen kan bygges på værkstedet først</button>
+<div class="svar">Et punkt, som ingen har på sin liste, virker ikke ved afleveringen.</div>
+</div>
+<p id="score" class="score"></p>
+
+<details class="laesvidere">
+<summary><h2>Læs videre</h2></summary>
+<ul>
+<li>Fagordene fra faserne (funktionsbeskrivelse, I/O-liste, punkttest og funktionsprøve) står i <a href="ordliste.html">ordlisten</a>.</li>
+</ul>
+</details>
+<nav class="forlob"><a href="01-hvad-er-cts.html">← Forrige: Hvad er CTS, og hvorfor findes det?</a><a class="naeste" href="03-anlaeggene.html">Næste: Anlæggene i grove træk →</a></nav>
+<p class="spoerg">Mangler du et ord? Slå det op i <a href="ordliste.html">ordlisten</a>. Er du i tvivl om noget, så spørg en erfaren kollega.</p>
+<footer class="afsender"><strong>PATA-Studio</strong> · Kontakt: <a href="mailto:PATA@kemp-lauritzen.dk,pat-a%2BCTSstudio@hotmail.com">PATA@kemp-lauritzen.dk og pat-a+CTSstudio@hotmail.com</a> · CTS-intro · 2026</footer>
+</main>
+<script>
+(function(){
+  const rod=document.documentElement;
+  try{const t=localStorage.getItem('laering-tema'); if(t) rod.dataset.theme=t;}catch(e){}
+  document.querySelectorAll('.tema').forEach(b=>b.addEventListener('click',()=>{
+    const mork=rod.dataset.theme==='dark';
+    rod.dataset.theme=mork?'light':'dark';
+    try{localStorage.setItem('laering-tema',rod.dataset.theme);}catch(e){}
+  }));
+  const quizzer=[...document.querySelectorAll('.quiz')];
+  let rigtige=0, besvaret=0;
+  const vis=()=>{const s=document.getElementById('score'); if(s) s.textContent=besvaret===quizzer.length?`Du fik ${rigtige} af ${quizzer.length} rigtige.`:`${besvaret} af ${quizzer.length} besvaret.`;};
+  quizzer.forEach(q=>{
+    const r=+q.dataset.rigtig, knapper=[...q.querySelectorAll('button')];
+    knapper.forEach((k,i)=>{k.type='button'; k.addEventListener('click',()=>{
+      if(q.classList.contains('besvaret')) return;
+      q.classList.add('besvaret'); besvaret++;
+      knapper.forEach(b=>b.disabled=true);
+      knapper[r-1].classList.add('rigtig');
+      const svar=q.querySelector('.svar');
+      if(i+1===r){rigtige++; svar.insertAdjacentHTML('afterbegin','<strong>Rigtigt.</strong> ');}
+      else {k.classList.add('forkert'); svar.insertAdjacentHTML('afterbegin','<strong>Ikke rigtigt.</strong> ');}
+      vis();
+    });});
+  });
+  vis();
+})();
+
+</script>
+<script data-asset="laesvidere">(function(){function aabn(id){var e=id&&document.getElementById(id);var d=e&&e.closest&&e.closest("details");if(d&&!d.open)d.open=true;}
+document.addEventListener("click",function(v){var a=v.target.closest&&v.target.closest('a[href^="#"]');if(a)aabn(decodeURIComponent(a.getAttribute("href").slice(1)));});
+window.addEventListener("beforeprint",function(){document.querySelectorAll("details.laesvidere").forEach(function(d){d.open=true;});});
+aabn(decodeURIComponent(location.hash.slice(1)));})();
+</script>
+</body>
+</html>
