@@ -4,6 +4,7 @@ Læringsmateriale om CTS og Niagara 4.
 
 - **CTS-intro: er CTS noget for dig?** er forsiden og er åben for alle.
 - **Læring i Niagara og CTS** ligger i `laering/` og er krypteret (AES-256-GCM). Den åbnes i browseren med en adgangskode.
+- **Niagara Guides** ligger i `niagara-guides/`. Hver side er krypteret på samme måde og åbnes med den samme kode.
 
 Filerne her er bygget. Ret dem ikke. Kilden og byggescriptet ligger ikke i dette repo.
 

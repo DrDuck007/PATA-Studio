@@ -1,0 +1,184 @@
+/* Niagara Guides. Farver og form efter designguiden (grøn hovedfarve, 135° skårne hjørner, Arial). */
+:root {
+  --groen: #007346; --groen-moerk: #004f30; --groen-lys: #80b9a2; --groen-svag: #e6f1ec;
+  --graa: #bebeb4; --graa-lys: #dededa; --graa-svag: #f2f2ef;
+  --lilla-lys: #d4c2ff; --brun-lys: #b4afaa;
+  --roed: #cf0000; --sort: #000; --hvid: #fff;
+  --lille: 6px; --mellem: 20px;
+  --font: "KL Sans", Arial, "Liberation Sans", sans-serif;
+}
+* { box-sizing: border-box; }
+html { font-size: 17px; }
+body { margin: 0; font-family: var(--font); color: var(--sort); background: var(--hvid); line-height: 1.5; }
+a { color: var(--groen); }
+a:hover { color: var(--groen-moerk); }
+code { overflow-wrap: anywhere; font-family: Consolas, "Liberation Mono", monospace; background: var(--graa-svag); padding: 0 .25em; font-size: .92em; }
+pre { background: var(--graa-svag); padding: .8em 1em; overflow-x: auto; }
+pre code { background: none; padding: 0; }
+
+.top { background: var(--groen); color: var(--hvid); display: flex; justify-content: space-between; align-items: center; padding: .7rem 1.4rem; }
+.top .hjem { color: var(--hvid); font-weight: bold; text-decoration: none; font-size: 1.15rem; }
+.logo { border: 1px dashed var(--hvid); padding: .1rem .6rem; font-size: .8rem; }
+main { max-width: 980px; margin: 0 auto; padding: 1.4rem 1.2rem 3rem; }
+.bund { text-align: center; color: #5e5e59; font-size: .85rem; padding: 1.5rem 1rem 2rem; border-top: 1px solid var(--graa-lys); }
+.skjult { position: absolute; left: -9999px; }
+
+/* Skårne hjørner (135°) */
+.titelboks, .kort, .boks, .fakta {
+  clip-path: polygon(0 0, calc(100% - var(--mellem)) 0, 100% var(--mellem), 100% 100%, 0 100%);
+}
+.trinpunkt, .forventet { clip-path: polygon(0 0, calc(100% - var(--lille)) 0, 100% var(--lille), 100% 100%, 0 100%); }
+
+/* Forside */
+.søgning h1 { color: var(--groen); margin: .3rem 0 .2rem; font-size: 2rem; }
+.intro { margin: 0 0 1rem; }
+#sog { width: 100%; font: inherit; font-size: 1.15rem; padding: .75rem 1rem; border: 2px solid var(--groen); outline: none; }
+#sog:focus { box-shadow: 0 0 0 3px var(--groen-lys); }
+.chips { display: flex; flex-wrap: wrap; gap: .5rem; margin: .9rem 0 .4rem; }
+.chip { font: inherit; font-size: .9rem; border: 1px solid var(--groen); background: var(--hvid); color: var(--groen); padding: .25rem .8rem; border-radius: 999px; cursor: pointer; }
+.chip.aktiv, .chip:hover { background: var(--groen); color: var(--hvid); }
+.antal { color: #5e5e59; font-size: .9rem; margin: .3rem 0 1rem; }
+.gruppe h2 { color: var(--groen); font-size: 1.15rem; margin: 1.4rem 0 .6rem; border-bottom: 2px solid var(--groen); padding-bottom: .2rem; }
+.kort { display: block; background: var(--graa-svag); padding: .9rem 2rem .9rem 1rem; margin: 0 0 .7rem; text-decoration: none; color: var(--sort); border-left: 6px solid var(--groen); }
+.kort:hover, .kort:focus { background: var(--groen-svag); }
+.kort .ktitel { color: var(--groen); font-weight: bold; font-size: 1.08rem; }
+.kort .kresume { margin: .2rem 0 .35rem; }
+.kort .kmeta { font-size: .85rem; color: #4a423b; display: flex; flex-wrap: wrap; gap: .3rem .9rem; }
+.kort .kuddrag { font-size: .85rem; color: #5e5e59; margin-top: .3rem; }
+mark { background: var(--groen-lys); color: var(--sort); padding: 0 .1em; }
+
+/* Mærker */
+.mærke { font-size: .78rem; font-weight: bold; padding: .05rem .5rem; border-radius: 3px; }
+.mærke.udkast { background: var(--graa-lys); color: var(--sort); }
+.mærke.testet { background: var(--groen); color: var(--hvid); }
+
+/* Guide */
+.sti { font-size: .88rem; margin: 0 0 .6rem; }
+.titelboks { background: var(--groen); color: var(--hvid); padding: 1.1rem 2.4rem 1.1rem 1.3rem; }
+.titelboks h1 { margin: 0 0 .3rem; font-size: 1.65rem; line-height: 1.25; }
+.titelboks .resume { margin: 0; }
+.fakta { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: .3rem 1.2rem; background: var(--graa-lys); padding: .8rem 2rem .8rem 1.3rem; margin: .7rem 0; }
+.fakta dt { font-weight: bold; font-size: .82rem; color: var(--groen-moerk); }
+.fakta dd { margin: 0; }
+.værktøj { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; margin: .6rem 0 1rem; }
+.fremdrift { font-weight: bold; color: var(--groen); margin-right: auto; }
+.knap { font: inherit; font-size: .9rem; background: var(--groen); color: var(--hvid); border: 2px solid var(--groen); padding: .35rem .9rem; cursor: pointer; text-decoration: none; display: inline-block; }
+.knap.lys { background: var(--hvid); color: var(--groen); }
+.knap:hover { background: var(--groen-moerk); border-color: var(--groen-moerk); color: var(--hvid); }
+.forud { border: 2px solid var(--groen); padding: .5rem 1rem; margin: 0 0 1rem; }
+.forud p { margin: 0; font-weight: bold; }
+.forud ul { margin: .2rem 0 0; }
+
+.afsnit h2 { color: var(--groen); font-size: 1.35rem; margin: 2rem 0 .7rem; }
+.afsnit h3 { color: var(--groen-moerk); font-size: 1.1rem; margin: 1.6rem 0 .5rem; }
+ul.tjekliste { list-style: none; padding-left: 0; }
+.afkryds label { display: flex; gap: .6rem; align-items: flex-start; cursor: pointer; padding: .15rem 0; }
+.afkryds input, .tjek input { width: 1.25rem; height: 1.25rem; accent-color: var(--groen); margin-top: .2rem; flex: none; }
+.afkryds input:checked + span { color: #5e5e59; text-decoration: line-through; }
+
+ol.trin { list-style: none; padding: 0; margin: 0; }
+.trinpunkt { display: flex; gap: .9rem; background: var(--graa-svag); padding: .8rem 1.2rem .8rem .8rem; margin: 0 0 .6rem; border-left: 6px solid var(--groen); }
+.trinpunkt.udført { background: var(--groen-svag); border-left-color: var(--groen-lys); }
+.trinpunkt.udført .handling { color: #4a423b; }
+.tjek { display: flex; flex-direction: column; align-items: center; gap: .3rem; cursor: pointer; flex: none; }
+.tjek .nr { background: var(--groen); color: var(--hvid); font-weight: bold; min-width: 2rem; text-align: center; padding: .1rem .3rem; }
+.indhold { flex: 1; min-width: 0; }
+.handling { margin: 0 0 .3rem; font-weight: bold; }
+.forklaring { margin: .2rem 0; }
+.forventet { background: var(--hvid); border-left: 4px solid var(--groen); padding: .3rem 1rem .3rem .6rem; margin: .4rem 0; }
+.forventet span { font-weight: bold; color: var(--groen); margin-right: .3rem; }
+.kilde { font-size: .8rem; color: #5e5e59; margin: .3rem 0 0; }
+
+figure { margin: .7rem 0; }
+figure img { max-width: min(100%, 680px); height: auto; border: 1px solid var(--graa); background: var(--hvid); display: block; }
+figcaption { font-size: .85rem; color: #4a423b; margin-top: .25rem; }
+
+.boks { padding: .7rem 2rem .7rem 1rem; margin: 1rem 0; }
+.boks p { margin: .25rem 0; }
+.boks ol, .boks ul { margin: .3rem 0; }
+.bokstitel { font-weight: bold; text-transform: uppercase; letter-spacing: .03em; font-size: .85rem; }
+.boks.stop { background: var(--roed); color: var(--hvid); }
+.boks.stop .kilde { color: var(--hvid); }
+.boks.stop a { color: var(--hvid); }
+.boks.vigtigt { background: var(--groen-svag); border-left: 6px solid var(--groen); }
+.boks.tip { background: var(--graa-lys); }
+.boks.honeywell { background: var(--lilla-lys); }
+.boks.praksis { background: var(--brun-lys); }
+
+.tabelboks { overflow-x: auto; margin: .6rem 0; }
+table { border-collapse: collapse; width: 100%; font-size: .93rem; }
+th { background: var(--groen); color: var(--hvid); text-align: left; padding: .45rem .6rem; }
+td { padding: .45rem .6rem; border-bottom: 1px solid var(--graa); vertical-align: top; }
+tbody tr:nth-child(even) td { background: var(--graa-svag); }
+
+.slut { margin: 2rem 0 1rem; display: flex; flex-wrap: wrap; gap: .6rem; }
+.serie { border-top: 2px solid var(--groen); margin-top: 1.5rem; padding-top: .6rem; }
+.serienavn { font-weight: bold; color: var(--groen); margin: 0 0 .3rem; }
+.serie ol { margin: 0; padding-left: 1.6rem; }
+.serie li { margin: .15rem 0; }
+.serie li.aktiv a { font-weight: bold; color: var(--sort); text-decoration: none; }
+
+@media (max-width: 600px) {
+  html { font-size: 16px; }
+  .titelboks h1 { font-size: 1.35rem; }
+  .trinpunkt { padding-right: .8rem; }
+}
+@media print {
+  .top, .værktøj, .bund, .serie, .slut, #nulstil, .chips { display: none; }
+  main { max-width: none; padding: 0; }
+  .titelboks { background: none; color: var(--sort); border-bottom: 3px solid var(--groen); clip-path: none; }
+  .boks.stop { background: none; color: var(--sort); border: 3px solid var(--roed); }
+  .boks.stop .kilde { color: #5e5e59; }
+  /* Et trin må brydes mellem sine dele, så siderne fyldes. Små enheder holdes samlet. */
+  .trinpunkt, .boks, .fakta { clip-path: none; }
+  .boks, .fakta, figure, .vis, .vis-blok, .forventet, .hvorfor, .kilde { break-inside: avoid; }
+  .handling { break-after: avoid; orphans: 3; widows: 3; }
+  .titelboks, h2, h3 { break-after: avoid; }
+  figure img { max-height: 9cm; width: auto; }
+  a { color: var(--sort); text-decoration: none; }
+}
+
+/* ---------- Visuelle felter i trin (Hvor, Menu, Klik, Felt) ---------- */
+.vis-blok { display: flex; flex-wrap: wrap; gap: .6rem; margin: .5rem 0 .6rem; }
+.vis { background: var(--hvid); border: 1px solid var(--graa); padding: .4rem .7rem .55rem; min-width: 12rem; }
+.vis-titel { margin: 0 0 .3rem; font-size: .72rem; font-weight: bold; text-transform: uppercase; letter-spacing: .05em; color: #5e5e59; }
+.vis-raekke { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; }
+.vis-sep { color: #5e5e59; }
+.mus { display: inline-block; font-size: .72rem; font-weight: bold; background: var(--groen); color: var(--hvid); padding: 0 .4rem; border-radius: 3px; margin-left: .3rem; vertical-align: middle; }
+.mus::before { content: "\1F5B1\FE0E  "; }
+/* Nav-træ */
+.vis-nav ul { list-style: none; margin: 0; padding: 0; font-family: Tahoma, Arial, sans-serif; font-size: .9rem; }
+.vis-nav li { padding: .08rem .35rem .08rem calc(var(--d) * 1.1rem + .35rem); }
+.vis-nav .pil { color: #85857d; margin-right: .3rem; font-size: .75rem; }
+.vis-nav li.maal { background: var(--groen-svag); outline: 2px solid var(--groen); font-weight: bold; }
+/* Menu */
+.vis-node { font-family: Tahoma, Arial, sans-serif; font-size: .9rem; padding: .1rem .4rem; border: 1px dashed #85857d; }
+.vis-menupunkt { font-family: Tahoma, Arial, sans-serif; font-size: .9rem; background: var(--graa-svag); border: 1px solid var(--graa); padding: .1rem .5rem; }
+.vis-menupunkt.maal { background: var(--groen); color: var(--hvid); border-color: var(--groen); font-weight: bold; }
+/* Knapper */
+.vis-knap { font-family: Tahoma, Arial, sans-serif; font-size: .9rem; background: linear-gradient(#fafaf8, #e4e4de); border: 1px solid #85857d; border-radius: 3px; padding: .15rem .7rem; box-shadow: 0 0 0 2px var(--groen); font-weight: bold; }
+.vis-knap b { display: inline-block; background: var(--groen); color: var(--hvid); border-radius: 50%; width: 1.2rem; height: 1.2rem; line-height: 1.2rem; text-align: center; font-size: .75rem; margin-right: .35rem; }
+/* Property Sheet */
+.vis-felt table { font-family: Tahoma, Arial, sans-serif; font-size: .88rem; width: auto; }
+.vis-felt td { padding: .15rem .6rem; border-bottom: 1px solid var(--graa-lys); background: none !important; }
+.vis-felt td.vaerdi { background: var(--groen-svag) !important; outline: 2px solid var(--groen); font-weight: bold; }
+/* Hvorfor */
+.hvorfor { font-size: .92rem; color: #33302b; margin: .3rem 0; }
+.hvorfor span { font-weight: bold; color: #4a423b; margin-right: .3rem; }
+.forventet span::before { content: "✔ "; }
+/* Markeringer på skærmbilleder */
+.billedramme { position: relative; display: inline-block; max-width: min(100%, 680px); }
+.billedramme img { max-width: 100%; }
+/* SVG-figurer har ingen width/height, kun viewBox. I den smalle ramme (inline-block) bliver de ellers 0 px brede.
+   Rammen følger stadig billedets bredde, så markeringer på skærmbilleder sidder rigtigt. */
+.billedramme img[src$=".svg"] { width: 680px; }
+figure img { max-width: 100%; }
+.markering { position: absolute; border: 3px solid var(--groen); box-shadow: 0 0 0 2px var(--hvid); pointer-events: none; }
+.markering b { position: absolute; top: -.75rem; left: -.75rem; background: var(--groen); color: var(--hvid); border: 2px solid var(--hvid); border-radius: 50%; width: 1.4rem; height: 1.4rem; line-height: 1.15rem; text-align: center; font-size: .8rem; }
+/* Terminal og udstyr (valgt her: lys grå flade, ingen sort baggrund jf. designguiden) */
+.vis-terminal pre { margin: 0; background: var(--graa-svag); border-left: 4px solid var(--groen); padding: .5rem .8rem; }
+.vis-terminal code { display: block; background: none; padding: 0; }
+.vis-terminal code::before { content: "> "; color: var(--groen); font-weight: bold; }
+.vis-udstyr { border: 1px solid #85857d; background: var(--hvid); padding: .1rem .5rem; }
+.vis-udstyr.maal { box-shadow: 0 0 0 2px var(--groen); font-weight: bold; }
+@media print { .vis { break-inside: avoid; } .mus, .vis-knap b, .markering, .markering b, .vis-menupunkt.maal { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }

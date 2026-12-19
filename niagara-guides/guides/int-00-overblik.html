@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Log ind · Niagara Guides · PATA-Studio</title>
+<meta name="description" content="Niagara Guides: step-by-step guides for teknikere. Kræver adgangskode.">
+<script>try{var t=localStorage.getItem('laering-tema');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../../assets/side.css">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<header class="ps-top"><div class="ps-ramme"><a class="ps-brand" href="../../index.html" aria-label="PATA-Studio, forsiden"><span class="ps-maerke" aria-hidden="true"></span><span class="ps-navn">PATA-Studio</span></a><nav class="ps-nav" aria-label="Hjemmesiden"><a href="../../index.html">CTS-intro</a><a href="../../laering/index.html"><svg class="ps-laas" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M4 7V5a4 4 0 0 1 8 0v2h1v8H3V7zm2 0h4V5a2 2 0 0 0-4 0z"/></svg><span>Læring<span class="ps-lang"> i Niagara og CTS</span></span></a><a href="../../niagara-guides/index.html" aria-current="page"><svg class="ps-laas" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M4 7V5a4 4 0 0 1 8 0v2h1v8H3V7zm2 0h4V5a2 2 0 0 0-4 0z"/></svg><span><span class="ps-lang">Niagara </span>Guides</span></a><a href="../../om.html">Om</a></nav><div class="ps-hoejre"><button class="ps-knap-lille ps-tema" type="button" aria-label="Skift mellem lyst og mørkt tema"><svg class="ps-ikon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 0 0 13z" fill="currentColor"/></svg><span class="ps-lang">Lyst/mørkt</span></button></div></div></header>
+<main class="ps-side" id="indhold">
+<h1>Niagara Guides</h1>
+<p>Step-by-step guides til Niagara-opgaver, man ikke laver hver dag. Denne del er til teknikere, der har fået en adgangskode. Det er den samme kode som til læringen.</p>
+<p class="ps-tal">30 guides · Backup, Integration og Opgradering</p>
+<noscript><p>Læringen kræver JavaScript. Slå JavaScript til i browseren.</p></noscript>
+<form class="ps-login" id="ps-login">
+<input type="text" name="username" value="PATA-Studio" autocomplete="username" hidden>
+<label for="ps-kode">Adgangskode</label>
+<input id="ps-kode" name="password" type="password" autocomplete="current-password" required>
+<label class="ps-husk"><input type="checkbox" id="ps-husk" checked> Husk mig på denne computer</label>
+<button class="ps-knap" type="submit">Log ind</button>
+</form>
+<p class="ps-besked" id="ps-besked" role="alert" hidden></p>
+<p class="ps-status" id="ps-status" aria-live="polite" hidden></p>
+<p>Har du ikke en adgangskode? Skriv til <a href="mailto:PATA@kemp-lauritzen.dk,pat-a%2BCTSstudio@hotmail.com">PATA@kemp-lauritzen.dk og pat-a+CTSstudio@hotmail.com</a>.</p>
+<p>Er du ny i faget? Start med <a href="../../index.html">CTS-intro</a>.</p>
+</main>
+<footer class="ps-fod"><strong>PATA-Studio</strong> · Kontakt: <a href="mailto:PATA@kemp-lauritzen.dk,pat-a%2BCTSstudio@hotmail.com">PATA@kemp-lauritzen.dk og pat-a+CTSstudio@hotmail.com</a> · 2026</footer>
+<script>document.querySelector('.ps-tema').addEventListener('click',function(){var r=document.documentElement,n=r.dataset.theme==='dark'?'light':'dark';r.dataset.theme=n;try{localStorage.setItem('laering-tema',n)}catch(e){}});</script>
+<script type="application/json" id="ps-laast">{"v": 1, "iter": 600000, "salt": "HLaqIrBohrHsgV6YXvso3w==", "iv": "08GssVZ0ihbyNuMT", "data": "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"}</script>
+<script>
+// PATA-Studio: åbner den krypterede læring med adgangskoden.
+// Indholdet er gzip + AES-256-GCM. Nøglen laves med PBKDF2-SHA256 ud fra koden (se krypter.mjs).
+// "Husk mig" gemmer nøglen (ikke koden) i localStorage. Ellers gemmes den kun i denne fane (sessionStorage).
+(function () {
+  'use strict';
+  var NOEGLE = 'pata-studio-adgang';
+  var L = JSON.parse(document.getElementById('ps-laast').textContent);
+  var form = document.getElementById('ps-login');
+  var felt = document.getElementById('ps-kode');
+  var husk = document.getElementById('ps-husk');
+  var knap = form.querySelector('button');
+  var besked = document.getElementById('ps-besked');
+  var status = document.getElementById('ps-status');
+
+  function b64(s) { return Uint8Array.from(atob(s), function (c) { return c.charCodeAt(0); }); }
+  function tilB64(buf) {
+    var a = new Uint8Array(buf), s = '';
+    for (var i = 0; i < a.length; i += 0x8000) s += String.fromCharCode.apply(null, a.subarray(i, i + 0x8000));
+    return btoa(s);
+  }
+  function hent() { try { return sessionStorage.getItem(NOEGLE) || localStorage.getItem(NOEGLE); } catch (e) { return null; } }
+  function glem() { try { sessionStorage.removeItem(NOEGLE); localStorage.removeItem(NOEGLE); } catch (e) {} }
+  function gem(tekst, varig) { try { sessionStorage.setItem(NOEGLE, tekst); if (varig) localStorage.setItem(NOEGLE, tekst); } catch (e) {} }
+  function visBesked(t) { besked.textContent = t; besked.hidden = !t; }
+  function visStatus(t) { status.textContent = t; status.hidden = !t; }
+
+  // Dekrypterer indholdet. Fejler (OperationError), hvis nøglen er forkert.
+  function dekrypter(noegle) { return crypto.subtle.decrypt({name: 'AES-GCM', iv: b64(L.iv)}, noegle, b64(L.data)); }
+
+  // Pakker HTML'en ud og erstatter login-siden med læringen. Adressen (#/...) bliver den samme.
+  async function skriv(data) {
+    var strom = new Blob([data]).stream().pipeThrough(new DecompressionStream('gzip'));
+    var html = await new Response(strom).text();
+    document.open(); document.write(html); document.close();
+  }
+
+  async function noegleFraKode(kode) {
+    var base = await crypto.subtle.importKey('raw', new TextEncoder().encode(kode), 'PBKDF2', false, ['deriveKey']);
+    return crypto.subtle.deriveKey({name: 'PBKDF2', salt: b64(L.salt), iterations: L.iter, hash: 'SHA-256'},
+      base, {name: 'AES-GCM', length: 256}, true, ['decrypt']);
+  }
+
+  if (!window.crypto || !crypto.subtle || !window.DecompressionStream) {
+    form.hidden = true;
+    visBesked('Din browser kan ikke åbne læringen. Brug en ny udgave af Chrome, Edge, Firefox eller Safari.');
+    return;
+  }
+
+  // Er der en gemt nøgle, så prøv den først.
+  (async function () {
+    var gemt = hent();
+    if (gemt) {
+      try {
+        var g = JSON.parse(gemt);
+        if (g.salt === L.salt) {
+          form.hidden = true;
+          visStatus('Åbner læringen …');
+          var n = await crypto.subtle.importKey('raw', b64(g.k), 'AES-GCM', false, ['decrypt']);
+          await skriv(await dekrypter(n));
+          return;
+        }
+      } catch (e) {}
+      glem();  // Nøglen passer ikke længere (ny adgangskode). Bed om koden igen.
+      form.hidden = false; visStatus('');
+    }
+    felt.focus();
+  })();
+
+  form.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var kode = felt.value;
+    if (!kode) { visBesked('Skriv adgangskoden.'); felt.focus(); return; }
+    knap.disabled = true; visBesked(''); visStatus('Tjekker adgangskoden …');
+    try {
+      var n = await noegleFraKode(kode);
+      var raa = await crypto.subtle.exportKey('raw', n);
+      var data = await dekrypter(n);
+    } catch (fejl) {
+      knap.disabled = false; visStatus('');
+      visBesked('Adgangskoden er forkert. Prøv igen.');
+      felt.select(); felt.focus();
+      return;
+    }
+    gem(JSON.stringify({salt: L.salt, k: tilB64(raa)}), husk.checked);
+    visStatus('Åbner læringen …');
+    try {
+      await skriv(data);
+    } catch (fejl) {
+      knap.disabled = false; visStatus('');
+      visBesked('Læringen kunne ikke åbnes. Genindlæs siden, og prøv igen.');
+    }
+  });
+})();
+</script>
+</body>
+</html>

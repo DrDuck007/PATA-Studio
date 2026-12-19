@@ -37,6 +37,11 @@
   .ps-knap-lille{padding:.3rem .6rem}
   .ps-maerke{display:none}  /* plads til alle 3 menupunkter og knappen (valg) */
 }
+/* Med 4 menupunkter og knappen er der ikke plads til navnet på en telefon. Mærket er så link til forsiden (valg). */
+@media (max-width:480px){
+  .ps-navn{display:none}
+  .ps-maerke{display:block;width:1.15rem;height:1.15rem}
+}
 @media (max-width:420px){
   .ps-laas{display:none}
   .ps-top{font-size:14px}
