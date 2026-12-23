@@ -1,80 +1,80 @@
-/* Tema: PATA_design. Bygget af byg_guider.py. Ret i 02_Arbejde/Temaer/. */
+/* Tema: K&L_design. Bygget af byg_guider.py. Ret i 02_Arbejde/Temaer/. */
 :root {
   color-scheme: light;
-  --bund: #f4f7f9;
+  --bund: #f4f4f1;
   --flade: #ffffff;
-  --flade-2: #e8f2f6;
-  --tekst: #101d22;
-  --tekst-2: #4d5b61;
-  --streg: #d2dde2;
-  --streg-2: #7a898f;
-  --accent: #007190;
-  --accent-hover: #025f79;
-  --accent-lys: #d7f2fd;
-  --accent-tekst: #007190;
+  --flade-2: #efefeb;
+  --tekst: #000000;
+  --tekst-2: #5e5e59;
+  --streg: #dededa;
+  --streg-2: #85857d;
+  --accent: #007346;
+  --accent-hover: #005c38;
+  --accent-lys: #e3efe9;
+  --accent-tekst: #007346;
   --paa-accent: #ffffff;
-  --sekundaer: #f3a257;
+  --sekundaer: #a986ff;
   --paa-sekundaer: #000000;
-  --fejl: #c00000;
+  --fejl: #cf0000;
   --paa-fejl: #ffffff;
   --advarsel: #8a5a00;
-  --ok: #146c43;
-  --graf-1: #007190;
-  --graf-2: #d28135;
-  --graf-3: #34454c;
-  --graf-4: #469fbf;
-  --graf-5: #a68f7c;
-  --graf-6: #5f7279;
+  --ok: #007346;
+  --graf-1: #007346;
+  --graf-2: #004529;
+  --graf-3: #a986ff;
+  --graf-4: #544280;
+  --graf-5: #b6cdff;
+  --graf-6: #544d45;
   --ill-0: #ffffff;
-  --ill-1: #004a60;
-  --ill-2: #20809f;
-  --ill-3: #b3dced;
-  --ill-bag-1: #d0dbe0;
-  --ill-bag-2: #e4edf0;
-  --ill-streg: #004a60;
-  --hjoerne: round;
-  --knap-r: 8px;
-  --lille-r: 8px;
-  --kort-r: 14px;
-  --hero-r: 24px;
-  --kort-klip: none;
-  --hero-klip: none;
-  --skrift: system-ui, "Segoe UI", sans-serif;
+  --ill-1: #544280;
+  --ill-2: #a986ff;
+  --ill-3: #d4c2ff;
+  --ill-bag-1: #dededa;
+  --ill-bag-2: #efefeb;
+  --ill-streg: #544280;
+  --hjoerne: bevel;
+  --knap-r: 4px;
+  --lille-r: 0;
+  --kort-r: 0 20px 0 0;
+  --hero-r: 0 50px 0 0;
+  --kort-klip: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 0 100%);
+  --hero-klip: polygon(0 0, calc(100% - 50px) 0, 100% 50px, 100% 100%, 0 100%);
+  --skrift: "KL Sans", Arial, "Liberation Sans", sans-serif;
   --skrift-h: var(--skrift);
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bund: #10171a;
-  --flade: #192226;
-  --flade-2: #222c30;
-  --tekst: #e9f0f3;
-  --tekst-2: #b1bdc2;
-  --streg: #38454a;
-  --streg-2: #7a898f;
-  --accent: #60b8d9;
-  --accent-hover: #70c8ea;
-  --accent-lys: #183a47;
-  --accent-tekst: #60b8d9;
+  --bund: #2b2b28;
+  --flade: #34342f;
+  --flade-2: #3c3c37;
+  --tekst: #ecebe7;
+  --tekst-2: #c4c4bc;
+  --streg: #5e5e59;
+  --streg-2: #99998f;
+  --accent: #80b9a2;
+  --accent-hover: #a5cfbd;
+  --accent-lys: #2f4138;
+  --accent-tekst: #80b9a2;
   --paa-accent: #000000;
-  --sekundaer: #f3a257;
+  --sekundaer: #a986ff;
   --paa-sekundaer: #000000;
-  --fejl: #ff8f85;
+  --fejl: #ff9a91;
   --paa-fejl: #000000;
   --advarsel: #f0b84a;
-  --ok: #6fcf97;
-  --graf-1: #087493;
-  --graf-2: #f3a257;
-  --graf-3: #5e6f76;
-  --graf-4: #49a2c2;
-  --graf-5: #fde6d3;
-  --graf-6: #bd701d;
+  --ok: #80b9a2;
+  --graf-1: #80b9a2;
+  --graf-2: #338f6b;
+  --graf-3: #a986ff;
+  --graf-4: #d4c2ff;
+  --graf-5: #b6cdff;
+  --graf-6: #b4afaa;
   --ill-0: #ffffff;
-  --ill-1: #086e8b;
-  --ill-2: #53abcc;
-  --ill-3: #b3dced;
-  --ill-bag-1: #3b4448;
-  --ill-bag-2: #2b3134;
-  --ill-streg: #b3dced;
+  --ill-1: #755eb2;
+  --ill-2: #a986ff;
+  --ill-3: #d4c2ff;
+  --ill-bag-1: #5e5e59;
+  --ill-bag-2: #43433e;
+  --ill-streg: #d4c2ff;
 }
 
 /* PATA-Studio: det nye design. Indlæses sidst på alle sider, også i læringen og guiderne efter login.
@@ -87,10 +87,10 @@
   --accent-bg:var(--accent-lys);--accent-mork:var(--accent-hover);--code-bg:var(--flade-2);
   --ok-bg:color-mix(in srgb,var(--ok) 16%,var(--flade));--bad:var(--fejl);--bad-bg:color-mix(in srgb,var(--fejl) 9%,var(--flade));
   --warn:var(--advarsel);--warn-bg:color-mix(in srgb,var(--advarsel) 14%,var(--flade));
-  --green:var(--ok);--violet:var(--graf-2);--violet-bg:color-mix(in srgb,var(--sekundaer) 26%,var(--flade));
+  --green:var(--ok);--violet:color-mix(in srgb,var(--sekundaer) 75%,var(--tekst));--violet-bg:color-mix(in srgb,var(--sekundaer) 26%,var(--flade));
   /* Niagara Guides */
   --groen:var(--accent);--groen-moerk:var(--accent-hover);--groen-lys:color-mix(in srgb,var(--accent) 45%,var(--flade));--groen-svag:var(--accent-lys);
-  --graa:var(--streg);--graa-lys:var(--flade-2);--graa-svag:var(--flade);--brun-lys:color-mix(in srgb,var(--sekundaer) 26%,var(--flade));
+  --graa:var(--streg);--graa-lys:var(--flade-2);--graa-svag:var(--flade);--brun-lys:color-mix(in srgb,#8a7560 28%,var(--flade));
   --sort:var(--tekst);--hvid:var(--flade);
   --fokus:0 0 0 3px color-mix(in srgb,var(--accent) 35%,transparent);
 }
@@ -107,7 +107,7 @@ h2,.ps-side h2,.oversigt h2,.om h2,.afsnit h2,.afsnit h3{color:var(--tekst);lett
 @media screen{
 /* 3. Topmenu og sidefod */
 .ps-top,.topbar{background:var(--flade)}
-.ps-maerke{clip-path:none;border-radius:4px}
+.ps-maerke{clip-path:none;border-radius:0 0 0 .3rem;corner-shape:var(--hjoerne)}
 .ps-nav a{border:0;margin-block:.45rem;border-radius:var(--knap-r);font-weight:600;color:var(--muted)}
 .ps-nav a:hover{background:var(--flade-2);color:var(--fg)}
 .ps-nav a[aria-current="page"]{background:var(--accent-lys);color:var(--fg)}
@@ -130,7 +130,7 @@ h2,.ps-side h2,.oversigt h2,.om h2,.afsnit h2,.afsnit h3{color:var(--tekst);lett
 .soeg input,.ord-filter,.ps-login input[type=password]{background:var(--flade);border:1px solid var(--streg-2);border-radius:var(--knap-r)}
 .soeg kbd{border-radius:4px}
 
-/* 6. Kort og flader: runde hjørner og tynd kant i stedet for skårne hjørner */
+/* 6. Kort og flader: hjørnerne følger temaet (runde eller skårne) */
 .kort,.kurs-kort,.felt,.gentag-kort,.lek-bund a,.quiz,details.ovelse,.opgave,.primaer,.spoerg,.score,ol.plan>li,.ark section,.maal,.boks,pre,.formel,
 .ps-login,.ps-videre,.titelboks,.fakta,.trinpunkt,.forventet,.oversigt .fortsaet,details.toc-mobil{clip-path:none;border-radius:var(--kort-r)}
 .kort,.kurs-kort,.felt,.gentag-kort,.lek-bund a,.quiz,details.ovelse,.opgave,.primaer,.spoerg,.score,ol.plan>li,.ark section,.maal,.ps-login,.trinpunkt,
@@ -140,7 +140,7 @@ details.toc-mobil{background:var(--flade);border:1px solid var(--streg)}
 .kort:hover,.kort:focus,.kurs-kort:hover,.lek-bund a:hover{background:var(--flade);border-color:var(--accent)}
 .kurs-kort.anbefalet{border:2px solid var(--accent)}
 .kurs-kort .anb{border-radius:6px}
-section.felt+section.felt,article.felt+article.felt,.gentag-kort+.gentag-kort,main>.felt+.felt{margin-top:1rem}
+main>.felt+.felt{margin-top:1rem}
 .gentag-kort .quiz{border:0;border-radius:0}
 .felt.groen,.oversigt .fortsaet{background:var(--accent);border-color:var(--accent)}
 .felt.groen .knap,.oversigt .fortsaet .app-knap{background:var(--sekundaer);border-color:var(--sekundaer);color:var(--paa-sekundaer)}
@@ -148,6 +148,16 @@ section.felt+section.felt,article.felt+article.felt,.gentag-kort+.gentag-kort,ma
 .score{border:0;background:var(--accent-lys);color:var(--fg)}
 .lek-liste .score,.quiz-bund .score{border:0}
 .lek-liste .score{border-radius:0;background:none;color:var(--muted)}
+
+.kort,.kurs-kort,.felt,.gentag-kort,.lek-bund a,.quiz,details.ovelse,.opgave,.primaer,.spoerg,ol.plan>li,.ark section,.maal,.boks,pre,.formel,
+.ps-login,.ps-videre,.titelboks,.fakta,.trinpunkt,.oversigt .fortsaet,details.toc-mobil,.soegeresultat,.resultat-kort,.forud,.ps-forside ol.plan>li a::after{corner-shape:var(--hjoerne)}
+.score,.forventet{border-radius:var(--knap-r)}
+/* Browsere uden corner-shape (Safari, Firefox): samme form klippes */
+@supports not (corner-shape:bevel){
+.kort,.kurs-kort,.felt,.gentag-kort,.lek-bund a,.quiz,details.ovelse,.opgave,.primaer,.spoerg,ol.plan>li,.ark section,.maal,.boks,pre,.formel,
+.ps-login,.titelboks,.fakta,.trinpunkt,.oversigt .fortsaet,details.toc-mobil,.resultat-kort,.forud{clip-path:var(--kort-klip)}
+.ps-videre{clip-path:var(--hero-klip)}
+}
 
 /* 7. Bokse i teksten: farvet flade. Kun advarsel har kant, så den ses først */
 .boks,.boks.vigtigt{border:0;padding:.8rem 1.1rem}

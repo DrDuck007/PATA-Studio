@@ -8,7 +8,7 @@ Læringsmateriale om CTS og Niagara 4.
 
 Filerne her er bygget. Ret dem ikke. Kilden og byggescriptet ligger ikke i dette repo.
 
-Fejl og forslag: PATA@kemp-lauritzen.dk og pat-a+CTSstudio@hotmail.com
+Fejl og forslag: PATA@kemp-lauritzen.dk og pata-studio.threaten290@passinbox.com
 
 ## Læg siden på GitHub første gang
 
