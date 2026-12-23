@@ -1,0 +1,236 @@
+/* Tema: PATA_design. Bygget af byg_guider.py. Ret i 02_Arbejde/Temaer/. */
+:root {
+  color-scheme: light;
+  --bund: #f4f7f9;
+  --flade: #ffffff;
+  --flade-2: #e8f2f6;
+  --tekst: #101d22;
+  --tekst-2: #4d5b61;
+  --streg: #d2dde2;
+  --streg-2: #7a898f;
+  --accent: #007190;
+  --accent-hover: #025f79;
+  --accent-lys: #d7f2fd;
+  --accent-tekst: #007190;
+  --paa-accent: #ffffff;
+  --sekundaer: #f3a257;
+  --paa-sekundaer: #000000;
+  --fejl: #c00000;
+  --paa-fejl: #ffffff;
+  --advarsel: #8a5a00;
+  --ok: #146c43;
+  --graf-1: #007190;
+  --graf-2: #d28135;
+  --graf-3: #34454c;
+  --graf-4: #469fbf;
+  --graf-5: #a68f7c;
+  --graf-6: #5f7279;
+  --ill-0: #ffffff;
+  --ill-1: #004a60;
+  --ill-2: #20809f;
+  --ill-3: #b3dced;
+  --ill-bag-1: #d0dbe0;
+  --ill-bag-2: #e4edf0;
+  --ill-streg: #004a60;
+  --hjoerne: round;
+  --knap-r: 8px;
+  --lille-r: 8px;
+  --kort-r: 14px;
+  --hero-r: 24px;
+  --kort-klip: none;
+  --hero-klip: none;
+  --skrift: system-ui, "Segoe UI", sans-serif;
+  --skrift-h: var(--skrift);
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bund: #10171a;
+  --flade: #192226;
+  --flade-2: #222c30;
+  --tekst: #e9f0f3;
+  --tekst-2: #b1bdc2;
+  --streg: #38454a;
+  --streg-2: #7a898f;
+  --accent: #60b8d9;
+  --accent-hover: #70c8ea;
+  --accent-lys: #183a47;
+  --accent-tekst: #60b8d9;
+  --paa-accent: #000000;
+  --sekundaer: #f3a257;
+  --paa-sekundaer: #000000;
+  --fejl: #ff8f85;
+  --paa-fejl: #000000;
+  --advarsel: #f0b84a;
+  --ok: #6fcf97;
+  --graf-1: #087493;
+  --graf-2: #f3a257;
+  --graf-3: #5e6f76;
+  --graf-4: #49a2c2;
+  --graf-5: #fde6d3;
+  --graf-6: #bd701d;
+  --ill-0: #ffffff;
+  --ill-1: #086e8b;
+  --ill-2: #53abcc;
+  --ill-3: #b3dced;
+  --ill-bag-1: #3b4448;
+  --ill-bag-2: #2b3134;
+  --ill-streg: #b3dced;
+}
+
+/* PATA-Studio: det nye design. Indlæses sidst på alle sider, også i læringen og guiderne efter login.
+   byg_hjemmeside.py sætter temaets farver og former (TEMA) foran denne fil og gemmer den som assets/design.css.
+   Filen ændrer kun udseende. Indhold, id'er og funktioner er de samme. */
+
+/* 1. Sidens gamle farvenavne peger på temaets roller. Begge temaer, så ældre mørke farver ikke vinder. */
+:root,:root[data-theme="dark"]{
+  --bg:var(--bund);--fg:var(--tekst);--muted:var(--tekst-2);--line:var(--streg);--card:var(--flade);--soft:var(--flade);
+  --accent-bg:var(--accent-lys);--accent-mork:var(--accent-hover);--code-bg:var(--flade-2);
+  --ok-bg:color-mix(in srgb,var(--ok) 16%,var(--flade));--bad:var(--fejl);--bad-bg:color-mix(in srgb,var(--fejl) 9%,var(--flade));
+  --warn:var(--advarsel);--warn-bg:color-mix(in srgb,var(--advarsel) 14%,var(--flade));
+  --green:var(--ok);--violet:var(--graf-2);--violet-bg:color-mix(in srgb,var(--sekundaer) 26%,var(--flade));
+  /* Niagara Guides */
+  --groen:var(--accent);--groen-moerk:var(--accent-hover);--groen-lys:color-mix(in srgb,var(--accent) 45%,var(--flade));--groen-svag:var(--accent-lys);
+  --graa:var(--streg);--graa-lys:var(--flade-2);--graa-svag:var(--flade);--brun-lys:color-mix(in srgb,var(--sekundaer) 26%,var(--flade));
+  --sort:var(--tekst);--hvid:var(--flade);
+  --fokus:0 0 0 3px color-mix(in srgb,var(--accent) 35%,transparent);
+}
+/* Figurer og simulatorer beholder fagfarverne: teksten siger fx "grøn kurve" og "grønt bånd". Honeywell-boksene er stadig lilla. */
+main svg:not(.ps-ill){--accent:#007346;--green:#007346;--ok:#007346;--accent-bg:#dededa;--ok-bg:#b9d8ca;--violet:#6e9bff;--violet-bg:#b6cdff;--paa-accent:#ffffff}
+:root[data-theme="dark"] main svg:not(.ps-ill){--accent:#80b9a2;--green:#80b9a2;--ok:#80b9a2;--accent-bg:#3a3a35;--ok-bg:#1f4a38;--violet:#9ab9ff;--violet-bg:#425c99;--paa-accent:#000000}
+
+/* 2. Skrift. Teksten i figurerne bliver i Arial, fordi de er tegnet til den bredde. */
+body,h1,h2,h3,h4,.ui,nav,button,input,figcaption,table,.meta,.ps-top,.ps-nav,.ps-fod,.ps-knap,.boks .titel,.quiz .spm,.score,.kilder,.kilde,sup.k,
+.primaer,.spoerg,.tag,.kort p,ol.plan>li a,ol.plan>li::before,details.ovelse>summary,dl.ordliste dt,footer{font-family:var(--skrift)}
+h1,.ps-side h1,.oversigt h1,.om h1{color:var(--tekst);letter-spacing:-.02em;text-wrap:balance}
+h2,.ps-side h2,.oversigt h2,.om h2,.afsnit h2,.afsnit h3{color:var(--tekst);letter-spacing:-.01em;text-wrap:balance}
+
+@media screen{
+/* 3. Topmenu og sidefod */
+.ps-top,.topbar{background:var(--flade)}
+.ps-maerke{clip-path:none;border-radius:4px}
+.ps-nav a{border:0;margin-block:.45rem;border-radius:var(--knap-r);font-weight:600;color:var(--muted)}
+.ps-nav a:hover{background:var(--flade-2);color:var(--fg)}
+.ps-nav a[aria-current="page"]{background:var(--accent-lys);color:var(--fg)}
+.ps-knap-lille,.tekst-knap,.tema{border:1px solid var(--streg-2);border-radius:var(--knap-r);background:var(--flade);color:var(--fg)}
+.ps-knap-lille:hover,.tekst-knap:hover,.tema:hover{background:var(--flade-2)}
+
+/* 4. Knapper: samme form, farve og tryk overalt */
+.ps-knap,.knap,.app-knap{border-radius:var(--knap-r);border-width:1px;font-weight:600;transition:background-color .15s,transform .1s ease-out}
+.ps-knap:hover,.knap:hover,.app-knap:hover{filter:none;background:var(--accent-hover);border-color:var(--accent-hover);color:var(--paa-accent)}
+.knap.sekundaer,.app-knap.sekundaer,.knap.lys{background:var(--flade);border:1px solid var(--streg-2);color:var(--fg)}
+.knap.sekundaer:hover,.app-knap.sekundaer:hover,.knap.lys:hover{background:var(--flade-2);border-color:var(--streg-2);color:var(--fg)}
+.knap[aria-pressed="true"],.knap.sekundaer[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--paa-accent)}
+.ps-knap:active,.app-knap:active,.ps-knap-lille:active{transform:scale(.96)}
+.emne,.chip{border-color:var(--streg-2);background:var(--flade);color:var(--fg)}
+.emne:hover,.chip:hover{background:var(--flade-2);color:var(--fg)}
+.emne[aria-pressed="true"],.chip.aktiv{background:var(--accent);border-color:var(--accent);color:var(--paa-accent)}
+.ikon-knap,.ikon-knap:hover{border-radius:var(--knap-r)}
+
+/* 5. Felter */
+.soeg input,.ord-filter,.ps-login input[type=password]{background:var(--flade);border:1px solid var(--streg-2);border-radius:var(--knap-r)}
+.soeg kbd{border-radius:4px}
+
+/* 6. Kort og flader: runde hjørner og tynd kant i stedet for skårne hjørner */
+.kort,.kurs-kort,.felt,.gentag-kort,.lek-bund a,.quiz,details.ovelse,.opgave,.primaer,.spoerg,.score,ol.plan>li,.ark section,.maal,.boks,pre,.formel,
+.ps-login,.ps-videre,.titelboks,.fakta,.trinpunkt,.forventet,.oversigt .fortsaet,details.toc-mobil{clip-path:none;border-radius:var(--kort-r)}
+.kort,.kurs-kort,.felt,.gentag-kort,.lek-bund a,.quiz,details.ovelse,.opgave,.primaer,.spoerg,.score,ol.plan>li,.ark section,.maal,.ps-login,.trinpunkt,
+details.toc-mobil{background:var(--flade);border:1px solid var(--streg)}
+.kort,.kurs-kort,.felt,.gentag-kort,.maal{padding-right:1.2rem}
+.kort,.kurs-kort,.lek-bund a{transition:border-color .15s,background-color .15s,transform .1s ease-out}
+.kort:hover,.kort:focus,.kurs-kort:hover,.lek-bund a:hover{background:var(--flade);border-color:var(--accent)}
+.kurs-kort.anbefalet{border:2px solid var(--accent)}
+.kurs-kort .anb{border-radius:6px}
+section.felt+section.felt,article.felt+article.felt,.gentag-kort+.gentag-kort,main>.felt+.felt{margin-top:1rem}
+.gentag-kort .quiz{border:0;border-radius:0}
+.felt.groen,.oversigt .fortsaet{background:var(--accent);border-color:var(--accent)}
+.felt.groen .knap,.oversigt .fortsaet .app-knap{background:var(--sekundaer);border-color:var(--sekundaer);color:var(--paa-sekundaer)}
+.felt.groen .knap:hover,.oversigt .fortsaet .app-knap:hover{background:color-mix(in srgb,var(--sekundaer) 85%,#fff);color:var(--paa-sekundaer)}
+.score{border:0;background:var(--accent-lys);color:var(--fg)}
+.lek-liste .score,.quiz-bund .score{border:0}
+.lek-liste .score{border-radius:0;background:none;color:var(--muted)}
+
+/* 7. Bokse i teksten: farvet flade. Kun advarsel har kant, så den ses først */
+.boks,.boks.vigtigt{border:0;padding:.8rem 1.1rem}
+.boks.advarsel{border:2px solid var(--bad)}
+.boks.advarsel .titel{color:var(--bad)}
+.boks.stop{--roed:#c00000}
+.boks.stop code{background:rgba(0,0,0,.22);color:#fff}
+.boks a,.boks .kilde{color:var(--fg)}
+.boks.stop a,.boks.stop .kilde{color:#fff}
+.boks .titel,.bokstitel{text-transform:none;letter-spacing:0;font-size:.92rem}
+.quiz button{background:var(--flade);border-color:var(--streg-2);border-radius:var(--knap-r)}
+.quiz button:hover:not([disabled]){background:var(--flade-2)}
+.quiz button.rigtig{border-color:var(--ok);background:var(--ok-bg)}
+.quiz button.forkert{background:var(--violet-bg)}
+.resultat-kort{border-color:var(--streg);border-radius:var(--kort-r)}
+.sag-svar{border-left-color:var(--accent)}
+.ps-besked,noscript p{border:1px solid var(--warn);border-radius:var(--knap-r)}
+
+/* 8. Læringen og guiderne: menu til venstre, tabeller og søgning */
+.side{background:var(--flade)}
+.brand strong{color:var(--fg)}
+.hovedmenu a,.lek-liste a,.trae ol a{border-left:0;border-radius:var(--knap-r)}
+.hovedmenu a[aria-current="page"],.lek-liste a[aria-current="page"],.trae ol a[aria-current="page"]{background:var(--accent-lys)}
+:root th,:root[data-theme="dark"] th{background:var(--flade-2);color:var(--fg)}
+tbody tr:nth-child(even) td{background:none}
+.soegeresultat{background:var(--flade);border-radius:var(--kort-r)}
+.soegeresultat a,.soegeresultat a.hit{border-left:0}
+.soegeresultat a:hover,.soegeresultat a.valgt,.soegeresultat a.hit:hover{background:var(--accent-lys)}
+.alfabet a{border:1px solid var(--streg);border-radius:6px}
+.rail h2,.toc-mobil h2,.soegeresultat h2{text-transform:none;letter-spacing:0;font-size:.85rem}
+
+/* 9. En guide */
+.titelboks{padding:1.4rem 1.6rem}
+.titelboks h1{color:var(--paa-accent)}
+.titelboks,.titelboks a{color:var(--paa-accent)}
+.fakta dt{color:var(--muted)}
+.forud{border:1px solid var(--streg-2);border-radius:var(--kort-r);background:var(--flade)}
+.gruppe h2,.oversigt h2{border-bottom:0}
+.trinpunkt{padding:1rem 1.2rem 1rem 1rem}
+.trinpunkt.udført{background:var(--ok-bg);border-color:transparent}
+.tjek .nr{border-radius:6px}
+.forventet{background:var(--flade-2);border-left:0;border-radius:var(--knap-r);padding:.5rem .8rem}
+.vis{border-radius:var(--knap-r)}
+.vis-menupunkt,.vis-node,.vis-udstyr{border-radius:4px}
+:root .vis .vis-knap,:root[data-theme="dark"] .vis .vis-knap{background:var(--flade-2);color:var(--fg)}
+.vis-nav .pil{color:var(--muted)}
+.vis-terminal pre{background:var(--flade-2);border-left:0;border-radius:var(--knap-r)}
+figure img{border-radius:6px}
+}
+
+/* 10. Illustrationer (tegningerne kommer fra designet) */
+.ps-ill{display:block;width:100%}
+.ps-ill .i0 { fill: var(--ill-0); }
+.ps-ill .i1 { fill: var(--ill-1); }
+.ps-ill .i2 { fill: var(--ill-2); }
+.ps-ill .i3 { fill: var(--ill-3); }
+.ps-ill .b1 { fill: var(--ill-bag-1); }
+.ps-ill .b2 { fill: var(--ill-bag-2); }
+.ps-ill .st, .ps-ill .sh, .ps-ill .sg { fill: none; stroke-width: 2; vector-effect: non-scaling-stroke; }
+.ps-ill .st { stroke: var(--ill-1); }
+.ps-ill .sh { stroke: var(--ill-0); }
+.ps-ill .sg { stroke: var(--ill-streg); }
+
+/* 11. Forsiden */
+.ps-forside main{max-width:70rem}
+.ps-forside main>p,.ps-forside main>ol:not(.plan){max-width:44rem}
+.ps-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:2rem;align-items:center;padding:.5rem 0 1.5rem}
+.ps-hero h1{font-size:clamp(1.9rem,4vw,3rem);line-height:1.1;margin:.4rem 0 1rem}
+.ps-hero .lead{margin:0;color:var(--muted)}
+.ps-forside h2{border-top:0;padding-top:0;font-size:1.45rem}
+.ps-forside ol.plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:.9rem}
+.ps-forside ol.plan>li{margin:0;padding:1.1rem 1.2rem 1.1rem 3.6rem;transition:border-color .15s}
+.ps-forside ol.plan>li:hover{border-color:var(--accent)}
+.ps-forside ol.plan>li::before{top:1.1rem;left:1.1rem}
+.ps-forside ol.plan>li a{text-decoration:none}
+.ps-forside ol.plan>li a::after{content:"";position:absolute;inset:0;border-radius:var(--kort-r)}
+.ps-forside .top{margin:0}
+.ps-videre{background:var(--sekundaer);color:var(--paa-sekundaer);padding:1.6rem 1.8rem;border-radius:var(--hero-r)}
+.ps-videre h2,.ps-videre .ps-tal,.ps-videre a:not(.ps-knap){color:var(--paa-sekundaer)}
+.ps-videre .ps-knap{background:var(--paa-sekundaer);color:var(--sekundaer)}
+.ps-videre .ps-knap:hover{background:#2b2b2b;color:var(--sekundaer)}
+.ps-side .ps-ill{max-width:120px;margin:0 0 .6rem -10px}
+@media (max-width:760px){.ps-hero{grid-template-columns:minmax(0,1fr);gap:1.2rem}}
+@media (prefers-reduced-motion:reduce){.ps-knap:active,.app-knap:active,.ps-knap-lille:active{transform:none}}
+/* Tablet og smalle vinduer: korte navne i topmenuen, så alle punkter kan ses */
+@media (max-width:860px){.ps-top .ps-lang{display:none}}
