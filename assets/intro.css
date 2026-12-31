@@ -1,0 +1,188 @@
+/* CTS-intro på PATA-Studio: døgnet i bygningen, kortene, toppen på siderne, ugen og spillet.
+   Farver og hjørner kommer fra temaet. Lilla bruges i tegningerne, grøn viser det, CTS gør. */
+.ps-skjult{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.ps-forside .top{margin-bottom:.8rem}
+.ps-hero .ps-start{margin:1.4rem 0 0}
+.ps-hero .ps-start .ps-knap{padding:.85rem 1.4rem}
+.ps-forside .ps-hero{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:2.5rem;align-items:start;padding-top:0}
+.ps-hero>div:first-child{padding-top:1.6rem}
+.ps-forside .ps-hero h1{font-size:clamp(2.1rem,4.6vw,3.5rem);line-height:1.04}
+
+/* 1. Døgnet i bygningen */
+.ps-dag{--nat:0;--varme:.35;--luft:1;--f-luft:0;--f-vand:0;min-width:0}
+.ps-dag-svg{height:auto;border-radius:var(--hero-r);corner-shape:var(--hjoerne);overflow:hidden}
+@supports not (corner-shape:bevel){.ps-dag-svg{clip-path:var(--hero-klip)}}
+.ps-dag .himmel{fill:var(--ill-3);opacity:.55}
+.ps-dag .nat{fill:var(--ill-1);opacity:var(--nat)}
+.ps-dag .nat-ting{fill:var(--ill-3);opacity:var(--nat)}
+.ps-dag .sol{fill:var(--ill-0)}
+.ps-dag .maane{fill:var(--ill-3)}
+.ps-dag .by{fill:color-mix(in srgb,var(--ill-1) calc(var(--nat)*60%),color-mix(in srgb,var(--ill-2) 45%,var(--ill-3)))}
+.ps-dag .jord{fill:var(--ill-bag-1)}
+.ps-dag .mur{fill:var(--ill-2)}
+.ps-dag .vaeg{fill:var(--ill-0)}
+.ps-dag .vindue{fill:var(--ill-3);opacity:.6}
+.ps-dag .vindue-nat{fill:var(--ill-1);opacity:var(--nat)}
+.ps-dag .moerke{fill:var(--ill-1);opacity:calc(.08 + var(--nat)*.5);transition:opacity .5s ease-out}
+.ps-dag .rum.lys .moerke{opacity:0}
+.ps-dag .kaelder{fill:var(--ill-bag-2)}
+.ps-dag .kanal{fill:var(--ill-3)}
+.ps-dag .luft path{fill:none;stroke:var(--ill-1);stroke-width:3;stroke-dasharray:7 9;stroke-dashoffset:var(--f-luft);opacity:var(--luft);transition:opacity .4s ease-out}
+.ps-dag .folk circle{fill:var(--ill-2)}
+.ps-dag .folk path{fill:var(--ill-2)}
+.ps-dag .folk g{opacity:0;transition:opacity .4s ease-out}
+.ps-dag .folk g.her{opacity:1}
+.ps-dag .roer{fill:none;stroke:var(--ill-1);stroke-width:6;stroke-linejoin:round}
+.ps-dag .vand{fill:none;stroke:var(--ill-3);stroke-width:2;stroke-dasharray:6 8;stroke-dashoffset:var(--f-vand);opacity:calc(var(--varme)*20)}
+.ps-dag .radiator path{fill:var(--ill-1)}
+.ps-dag .varme path{fill:none;stroke:var(--ill-1);stroke-width:2.5;stroke-linecap:round;opacity:var(--varme);transition:opacity .4s ease-out}
+.ps-dag .cts-net path{fill:none;stroke:#007346;stroke-width:3.5;stroke-linejoin:round;transition:opacity .3s ease-out}
+.ps-dag.er-nat .cts-net .ude,:root[data-theme=dark] .ps-dag .cts-net path{stroke:#80b9a2}
+:root[data-theme=dark] .ps-dag:not(.er-nat) .cts-net .ude{stroke:#007346}
+.ps-dag .tavle{stroke:#007346;stroke-width:3}
+.ps-dag .rumfoeler path{fill:var(--ill-0);stroke:#007346;stroke-width:2.5}
+.ps-dag[data-cts=fra] .rumfoeler path{stroke:var(--ill-1)}
+.ps-dag .lampe{fill:#007346}
+.ps-dag[data-cts=fra] .cts-net path{stroke-dasharray:3 7;opacity:.35}
+.ps-dag[data-cts=fra] .tavle{stroke:var(--ill-1)}
+.ps-dag[data-cts=fra] .lampe,.ps-dag[data-cts=fra] .kurve{opacity:.25}
+.ps-dag .alarm{opacity:0;transform:translateY(5px);transition:opacity .25s ease-out,transform .25s ease-out}
+.ps-dag.alarm-til .alarm{opacity:1;transform:none}
+.ps-dag .alarm path{fill:#f0b84a;stroke:#000;stroke-width:2;stroke-linejoin:round}
+.ps-dag .alarm .alarm-tegn{fill:none;stroke:#000;stroke-width:3.5;stroke-linecap:round}
+.ps-dag .navn text{font:700 13px var(--skrift);fill:#000}
+.ps-dag.er-nat .navn text:not(.i-kael){fill:#fff}
+.ps-dag .navn .i-rum{display:none}
+.ps-dag .navn .i-kael{fill:var(--tekst)}
+.ps-dag-panel{margin-top:1rem}
+.ps-dag-linje{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1.1rem;align-items:center;min-height:3.4rem}
+.ps-dag-ur{font-size:2.3rem;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums;min-width:2.75em}
+.ps-dag-sker{margin:0;font-size:1rem;line-height:1.4;text-wrap:pretty}
+.ps-dag-styr{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:1rem;align-items:center;margin:.6rem 0 .9rem}
+.ps-dag-spil,.ps-dag-cts{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;padding:0 .9rem;border:1px solid var(--streg-2);border-radius:var(--knap-r);background:var(--flade);color:var(--tekst);font:600 .95rem/1 var(--skrift);cursor:pointer;transition:background-color .15s,transform .1s ease-out}
+.ps-dag-spil:hover,.ps-dag-cts:hover{background:var(--flade-2)}
+.ps-dag-spil:active,.ps-dag-cts:active{transform:scale(.96)}
+.ps-dag-spil{min-width:6.3rem}
+.ps-dag-spil svg{width:1rem;height:1rem;fill:currentColor}
+.ps-dag-spil .p-pause,.ps-dag-spil.koerer .p-spil{display:none}
+.ps-dag-spil.koerer .p-pause{display:inline}
+.ps-dag-cts b{position:relative;width:2.6rem;height:1.5rem;border-radius:99px;background:var(--streg-2);transition:background-color .15s}
+.ps-dag-cts b::after{content:"";position:absolute;top:.2rem;left:.2rem;width:1.1rem;height:1.1rem;border-radius:50%;background:var(--flade);transition:transform .15s ease-out}
+.ps-dag-cts[aria-checked=true] b{background:var(--accent)}
+.ps-dag-cts[aria-checked=true] b::after{transform:translateX(1.1rem)}
+.ps-dag-spil:focus-visible,.ps-dag-cts:focus-visible,.ps-dag input:focus-visible,.ps-spil input:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.ps-dag input[type=range],.ps-spil input[type=range]{width:100%;height:28px;margin:0;accent-color:var(--accent);cursor:pointer}
+.ps-dag-tid{display:block}
+.ps-dag-skala{display:flex;justify-content:space-between;color:var(--tekst-2);font-size:.8rem;line-height:1;font-variant-numeric:tabular-nums}
+.ps-dag-skala i{font-style:normal}
+.ps-dag-tal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:0;border-top:1px solid var(--streg);border-bottom:1px solid var(--streg)}
+.ps-dag-tal div{padding:.7rem .8rem}
+.ps-dag-tal div+div{border-left:1px solid var(--streg)}
+.ps-dag-tal dt{color:var(--tekst-2);font-size:.82rem;font-weight:400;line-height:1.3}
+.ps-dag-tal dd{margin:.15rem 0 0;font-weight:700;font-size:1.25rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ps-dag-note{margin:.6rem 0 0;color:var(--tekst-2);font-size:.86rem}
+
+/* 2. Kortene til de 7 sider: første og sidste er brede, så de fylder 3 hele rækker */
+.ps-forside ol.plan{grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.ps-forside ol.plan>li{display:flex;flex-direction:column;padding:0 0 1.2rem;overflow:hidden}
+.ps-forside ol.plan>li::before{top:1rem;left:1rem;z-index:1}
+.ps-forside ol.plan>li>.ps-ill{order:-1;box-sizing:border-box;height:10.5rem;padding:1rem;margin-bottom:1rem;background:var(--ill-bag-2)}
+.ps-forside ol.plan>li>.ps-ill{--ill-bag-1:var(--streg-2)}
+.ps-forside ol.plan>li>a,.ps-forside ol.plan>li>p{margin-inline:1.2rem}
+.ps-forside ol.plan>li>a{font-size:1.15rem;line-height:1.25;text-wrap:balance}
+.ps-forside ol.plan>li>p{margin-block:.35rem 0}
+@media (min-width:861px){
+.ps-forside ol.plan>li:first-child,.ps-forside ol.plan>li:last-child{grid-column:span 2;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr auto auto 1fr;padding:0;min-height:15.5rem}
+.ps-forside ol.plan>li:first-child>.ps-ill,.ps-forside ol.plan>li:last-child>.ps-ill{grid-area:1/1/5/2;height:0;min-height:100%;margin:0;padding:1.4rem}
+.ps-forside ol.plan>li:first-child>a,.ps-forside ol.plan>li:last-child>a{grid-area:2/2;font-size:1.5rem}
+.ps-forside ol.plan>li:first-child>p,.ps-forside ol.plan>li:last-child>p{grid-area:3/2;font-size:1rem}
+.ps-forside ol.plan>li:first-child{background:var(--accent);border-color:var(--accent)}
+.ps-forside ol.plan>li:first-child>a,.ps-forside ol.plan>li:first-child>p{color:var(--paa-accent)}
+.ps-forside ol.plan>li:first-child>a:focus-visible{outline-color:var(--paa-accent)}
+}
+@media (max-width:860px){.ps-forside ol.plan{grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr))}}
+@media (max-width:560px){
+.ps-forside ol.plan>li{display:grid;grid-template-columns:6.5rem minmax(0,1fr);grid-template-rows:1fr auto auto 1fr;padding:0;min-height:7.4rem}
+.ps-forside ol.plan>li>.ps-ill{grid-area:1/1/5/2;height:100%;margin:0;padding:1.6rem .5rem .5rem}
+.ps-forside ol.plan>li>a{grid-area:2/2;margin:.8rem 1.4rem 0 1rem}
+.ps-forside ol.plan>li>p{grid-area:3/2;margin:.25rem 1rem .8rem}
+.ps-forside ol.plan>li::before{top:.6rem;left:.6rem}
+}
+
+/* 3. Toppen på de 7 sider: grønt felt med tegning og fremdrift */
+.ps-lek{position:relative;left:50%;width:min(70rem,100vw - 2rem);transform:translateX(-50%);box-sizing:border-box;margin:.4rem 0 2rem;padding:2rem 2.4rem 1.5rem;background:var(--accent);color:var(--paa-accent);border-radius:var(--hero-r);corner-shape:var(--hjoerne);display:grid;grid-template-columns:minmax(0,1fr) 15rem;gap:.5rem 3rem;align-items:center}
+@supports not (corner-shape:bevel){.ps-lek{clip-path:var(--hero-klip)}}
+.ps-lek h1,.ps-lek .meta,.ps-lek .lead{color:var(--paa-accent)}
+.ps-lek h1{font-size:clamp(1.9rem,4vw,3rem);line-height:1.08;margin:.4rem 0 .8rem;overflow-wrap:break-word}
+.ps-lek .lead{margin:0;max-width:40rem}
+.ps-lek .ps-ill{--ill-streg:var(--ill-3);--ill-1:#3d2f63;max-height:14rem}
+.ps-frem{grid-column:1/-1;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.4rem;margin:.8rem 0 0;padding:0;border:0;background:none;list-style:none}
+.ps-frem a{display:block;padding:18px 0;margin:0}
+.ps-frem a::before{content:"";display:block;height:8px;background:var(--paa-accent);opacity:.3;transition:opacity .15s}
+.ps-frem a.naaet::before{opacity:1}
+.ps-frem a:hover::before{opacity:.7}
+.ps-frem a:focus-visible{outline:3px solid var(--paa-accent);outline-offset:-3px}
+.ps-frem li{margin:0}
+@media (max-width:760px){
+.ps-lek{padding:1.3rem 1.3rem .6rem;grid-template-columns:minmax(0,1fr)}
+.ps-lek .ps-ill{grid-row:1;width:7.5rem;margin:0}
+}
+
+/* 4. Ugen på side 2 */
+.ps-uge{position:relative;left:50%;width:min(70rem,100vw - 2rem);transform:translateX(-50%);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.8rem;margin:1.4rem 0;padding:0;list-style:none}
+.ps-uge li{display:flex;flex-direction:column;margin:0;padding:0 0 1rem;background:var(--flade);border:1px solid var(--streg);border-radius:var(--kort-r);corner-shape:var(--hjoerne);overflow:hidden}
+@supports not (corner-shape:bevel){.ps-uge li{clip-path:var(--kort-klip)}}
+.ps-uge .ps-ill{box-sizing:border-box;height:8rem;padding:.8rem;background:var(--ill-bag-2)}
+.ps-uge strong{margin:.9rem 1rem .2rem;font-size:1.1rem}
+.ps-uge span{margin:0 1rem;font-size:.95rem;line-height:1.45}
+.ps-uge em{margin:auto 1rem 0;padding-top:.8rem;font-style:normal;font-size:.86rem;color:var(--tekst-2)}
+@media (max-width:860px){
+.ps-uge{grid-template-columns:minmax(0,1fr)}
+.ps-uge li{display:grid;grid-template-columns:6.5rem minmax(0,1fr);padding:0}
+.ps-uge .ps-ill{grid-area:1/1/4/2;height:100%}
+.ps-uge em{padding:.3rem 0 .8rem;margin-top:0}
+}
+
+/* 5. Spillet på side 3 */
+.ps-spil{margin:2rem 0;padding:1.4rem 1.5rem 1.5rem;background:var(--flade);border:1px solid var(--streg);border-radius:var(--kort-r);corner-shape:var(--hjoerne)}
+@supports not (corner-shape:bevel){.ps-spil{clip-path:var(--kort-klip)}}
+.ps-spil h3{margin:0 0 .4rem;font-size:1.35rem}
+.ps-spil-graf svg{display:block;width:100%;height:auto}
+.ps-spil .baand{fill:var(--accent-lys)}
+.ps-spil .vindue-tid{fill:var(--flade-2);mix-blend-mode:multiply}
+:root[data-theme=dark] .ps-spil .vindue-tid{mix-blend-mode:normal;opacity:.55}
+.ps-spil svg text{font:14px var(--skrift);fill:var(--tekst-2)}
+.ps-spil .maal-linje{stroke:var(--graf-1);stroke-width:1.5;stroke-dasharray:5 6;fill:none}
+.ps-spil polyline{fill:none;stroke-width:4;stroke-linejoin:round;stroke-linecap:round}
+.ps-spil .k-du{stroke:var(--sekundaer)}
+.ps-spil .k-cts,.ps-spil[data-hvem=cts] .prik{stroke:var(--graf-1)}
+.ps-spil .prik{fill:var(--flade);stroke:var(--sekundaer);stroke-width:4;opacity:0}
+.ps-spil-styr{display:grid;grid-template-columns:8rem minmax(0,1fr) auto;gap:.4rem 1rem;align-items:center;margin:.8rem 0}
+.ps-spil-styr label{font-weight:700}
+.ps-spil output,.ps-spil-temp strong{font-variant-numeric:tabular-nums}
+.ps-spil-temp{margin:0;white-space:nowrap}
+.ps-spil-bund{display:flex;flex-wrap:wrap;gap:.8rem 1rem;align-items:center}
+.ps-spil-bund .ps-knap{min-height:44px}
+.ps-spil .ps-knap[hidden]{display:none}
+.ps-spil-bund .ps-knap:disabled{opacity:.45;cursor:default}
+.ps-spil-bund .ps-stille{background:var(--flade);color:var(--tekst);border:1px solid var(--streg-2)}
+.ps-spil-svar{flex:1 1 14rem;margin:0;font-weight:600}
+
+/* 6. Telefon og udskrift */
+@media (max-width:860px){.ps-forside .ps-hero{grid-template-columns:minmax(0,1fr);gap:1.4rem}.ps-hero>div:first-child{padding-top:0}}
+@media (max-width:560px){
+.ps-dag .navn text{font-size:19px}.ps-dag .navn .i-kael{display:none}
+.ps-dag-linje{min-height:4.4rem;align-items:start}
+.ps-dag-styr{grid-template-columns:auto 1fr}
+.ps-dag-tid{grid-column:1/-1;grid-row:1}
+.ps-dag-cts{justify-self:end}
+.ps-dag-tal{grid-template-columns:1fr 1fr}
+.ps-dag-tal div:nth-child(3){border-left:0}
+.ps-dag-tal div:nth-child(n+3){border-top:1px solid var(--streg)}
+.ps-spil{padding:1.1rem}
+.ps-spil svg text{font-size:22px}
+.ps-spil-styr{grid-template-columns:1fr auto}
+.ps-spil-styr input{grid-row:2;grid-column:1/-1}
+}
+@media (prefers-reduced-motion:reduce){.ps-dag *,.ps-dag-cts b::after{transition:none!important}.ps-dag-spil:active,.ps-dag-cts:active{transform:none}}
+@media print{.ps-dag,.ps-spil,.ps-frem,.ps-lek .ps-ill{display:none!important}.ps-lek{background:none;padding:0;width:auto;left:0;transform:none;display:block}.ps-lek h1,.ps-lek .meta,.ps-lek .lead{color:#000}}

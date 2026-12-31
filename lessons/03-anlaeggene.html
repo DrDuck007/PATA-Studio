@@ -262,14 +262,19 @@ svg[data-fig="3"] .d-p{fill:var(--soft);stroke:var(--line);stroke-width:1.5}
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="stylesheet" href="../assets/design.css">
+<link rel="stylesheet" href="../assets/intro.css">
+<script defer src="../assets/intro.js"></script>
 </head>
 <body>
 <header class="ps-top"><div class="ps-ramme"><a class="ps-brand" href="../index.html" aria-label="PATA-Studio, forsiden"><span class="ps-maerke" aria-hidden="true"></span><span class="ps-navn">PATA-Studio</span></a><nav class="ps-nav" aria-label="Hjemmesiden"><a href="../index.html" aria-current="page">CTS-intro</a><a href="../laering/index.html"><svg class="ps-laas" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M4 7V5a4 4 0 0 1 8 0v2h1v8H3V7zm2 0h4V5a2 2 0 0 0-4 0z"/></svg><span>Læring<span class="ps-lang"> i Niagara og CTS</span></span></a><a href="../niagara-guides/index.html"><svg class="ps-laas" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M4 7V5a4 4 0 0 1 8 0v2h1v8H3V7zm2 0h4V5a2 2 0 0 0-4 0z"/></svg><span><span class="ps-lang">Niagara </span>Guides</span></a><a href="../om.html">Om</a></nav><div class="ps-hoejre"></div></div></header>
 <main>
 <div class="top"><a href="../index.html">← Forside</a><button class="tema" type="button">Lyst/mørkt</button></div>
-<p class="meta">CTS-intro · Side 3 af 7 · ca. 20 minutter</p>
+<header class="ps-lek"><div><p class="meta">CTS-intro · Side 3 af 7 · ca. 20 minutter</p>
 <h1>Anlæggene i grove træk</h1>
-<p class="lead">CTS styrer fire slags anlæg: ventilation, varme, køl og brugsvand. Her får du et første billede af hvert anlæg og af, hvad CTS gør ved det. Det er en intro. Du behøver ikke huske detaljerne.</p>
+<p class="lead">CTS styrer fire slags anlæg: ventilation, varme, køl og brugsvand. Her får du et første billede af hvert anlæg og af, hvad CTS gør ved det. Det er en intro. Du behøver ikke huske detaljerne.</p></div><svg class="ps-ill" viewBox="0 0 160 160" aria-hidden="true"><path class="i2" d="M26 20h30v26H26zM104 20h30v26h-30z"/><path class="i1" d="M22 16h38v7H22zM100 16h38v7h-38zM24 124h14v12H24zM122 124h14v12h-14z"/>
+<path class="i3" d="M20 44H140l10 10V116l-10 10H20l-10 -10V54l10 -10z"/><circle class="i1" cx="54" cy="85" r="30"/>
+<path class="i2" d="M54 85c-4-12 2-22 12-22 4 10-2 18-12 22zM54 85c12-4 22 2 22 12-10 4-18-2-22-12zM54 85c4 12-2 22-12 22-4-10 2-18 12-22zM54 85c-12 4-22-2-22-12 10-4 18 2 22 12z"/><circle class="i0" cx="54" cy="85" r="5"/>
+<path class="i0" d="M103 57H133l5 5V108l-5 5H103l-5 -5V62l5 -5z"/><path class="st" d="M106 105l8-40 8 40 8-40"/><path class="st kant" d="M10 96V54l10-10h50M150 78v38l-10 10H96"/><path class="sg" d="M4 137h70M86 137h70"/></svg><ol class="ps-frem" aria-label="De 7 sider"><li><a href="01-hvad-er-cts.html" aria-label="Side 1 af 7" class="naaet"></a></li><li><a href="02-en-uge.html" aria-label="Side 2 af 7" class="naaet"></a></li><li><a href="03-anlaeggene.html" aria-label="Side 3 af 7" class="naaet" aria-current="page"></a></li><li><a href="04-signaler-og-dele.html" aria-label="Side 4 af 7"></a></li><li><a href="05-hvad-skal-du-kunne.html" aria-label="Side 5 af 7"></a></li><li><a href="06-veje-ind.html" aria-label="Side 6 af 7"></a></li><li><a href="07-selvtest.html" aria-label="Side 7 af 7"></a></li></ol></header>
 <div class="maal">
 <h4>Når du er færdig, kan du</h4>
 <ul>
@@ -320,6 +325,15 @@ svg[data-fig="0"] .d-p{fill:var(--soft);stroke:var(--line);stroke-width:1.5}
 </figure>
 <p><strong>Styring</strong> er noget andet: en kommando uden kontrol af resultatet, fx "ventilationen starter klokken 06.00". De fleste anlæg bruger begge dele.</p>
 
+<section class="ps-spil" id="ps-spil" hidden aria-labelledby="ps-spil-h">
+<h3 id="ps-spil-h">Prøv selv: hold 21 °C</h3>
+<p>Nu er du regulatoren. Træk i ventilen, så rummet bliver i det grønne bånd (20,5-21,5 °C). Undervejs åbner nogen et vindue. En runde tager 30 sekunder. Bagefter får CTS den samme opgave.</p>
+<div class="ps-spil-graf"><svg viewBox="0 0 640 260" aria-hidden="true"><rect class="baand" x="40" width="600"/><rect class="vindue-tid" x="280" y="0" width="120" height="236"/><text class="vindue-navn" x="288" y="18">Vinduet er åbent</text><g class="akse"></g><path class="maal-linje"/><polyline class="k-cts"/><polyline class="k-du"/><circle class="prik" r="6"/></svg></div>
+<div class="ps-spil-styr"><label for="ps-ventil">Ventil <output id="ps-ventil-tal">40 %</output></label><input type="range" id="ps-ventil" min="0" max="100" value="40">
+<p class="ps-spil-temp">Rummet er <strong id="ps-spil-t">19,5 °C</strong></p></div>
+<div class="ps-spil-bund"><button type="button" class="ps-knap" id="ps-spil-start">Start</button><button type="button" class="ps-knap ps-stille" id="ps-spil-cts" hidden>Lad CTS prøve</button>
+<p class="ps-spil-svar" id="ps-spil-svar" aria-live="polite"></p></div>
+</section>
 <h2>2. Ventilation</h2>
 <p>Et <strong>ventilationsaggregat</strong> henter frisk luft udefra, renser den, varmer eller køler den og blæser den ind i bygningen. Samtidig suger det brugt luft ud. En <strong>varmeveksler</strong> flytter varmen fra den udsugede luft over til den friske luft. Så går mindre varme tabt.</p>
 <figure>
